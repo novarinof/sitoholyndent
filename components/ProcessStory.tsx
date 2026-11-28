@@ -25,9 +25,10 @@ const steps = [
     text: "Prepari il preventivo per dente, il paziente firma in studio e le rate finiscono nello scadenzario. Sai sempre chi deve ancora pagare.",
   },
   {
-    label: "AI in studio",
-    title: "L'AI scrive. Tu controlli e validi.",
-    text: "Durante la visita Holyndent trascrive e prepara la bozza del diario clinico. Il dentista la rilegge, la corregge se serve e la valida.",
+    label: "Burocrazia",
+    title: "Meno carte. Più tempo per i pazienti.",
+    text: "Consensi firmati dal paziente con un codice sul telefono, fatture dei fornitori lette e registrate dall'AI, spese sanitarie pronte per il Sistema TS. La parte noiosa la sbriga Holyndent.",
+    note: "Invio diretto al Sistema TS in arrivo",
   },
 ];
 
@@ -261,98 +262,92 @@ function ScenePreventivo() {
   );
 }
 
-function SceneAI() {
-  const bars = Array.from({ length: 22 }, (_, i) => 30 + ((i * 37) % 70));
-  const draft = [
-    "Dolore al 46 da circa una settimana, peggiora col freddo.",
-    "Carie profonda distale sul 46, nessun gonfiore.",
-    "Proposta: otturazione in composito, controllo tra 6 mesi.",
+function SceneAdmin() {
+  const tasks = [
+    {
+      t: "Consenso informato · Marco Rossi",
+      d: "Inviato al paziente via link",
+      icon: "M7 3h7l5 5v13H7zM14 3v5h5M10 14l2 2 4-4",
+      ok: "Firmato con OTP",
+      key: "c",
+    },
+    {
+      t: "Fattura fornitore materiali",
+      d: "Letta dall'AI: 12 righe, 1.284,60 €",
+      icon: "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6",
+      ok: "Registrata",
+      key: "f",
+      ai: true,
+    },
+    {
+      t: "Spese sanitarie di novembre",
+      d: "148 documenti per il Sistema TS",
+      icon: "M4 7h16v12H4zM8 7V5h8v2M4 12h16",
+      ok: "Export pronto",
+      key: "t",
+    },
   ];
   return (
     <div className="relative h-full w-full">
-      <AppWindow
-        active="Pazienti"
-        sub={["Lista pazienti", "Percorso pazienti", "Scadenzario"]}
-        className="relative sm:absolute sm:inset-0 sm:bottom-12 sm:left-10"
-      >
-        <div className="flex items-center gap-2.5 rounded-lg border border-black/10 bg-white p-2.5">
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-[#eef0ff] text-[10px] font-bold text-[#4e40d3]">MR</span>
-          <div className="leading-tight">
-            <div className="text-[12px] font-bold">MARCO ROSSI</div>
-            <div className="text-[9px] text-black/45">Nato il 04/06/1978</div>
-          </div>
-          <div className="ml-auto hidden gap-3 text-center sm:flex">
-            {[
-              ["12", "Appuntamenti"],
-              ["8", "Trattamenti"],
-            ].map(([n, l]) => (
-              <div key={l}>
-                <div className="text-[12px] font-bold">{n}</div>
-                <div className="text-[8px] text-black/45">{l}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="mt-2 grid grid-cols-3 gap-1 rounded-lg border border-black/10 bg-white p-1 text-center text-[9px]">
-          <span className="py-1 text-black/50">Anagrafica</span>
-          <span className={`rounded-md ${INDIGO} py-1 font-semibold text-white`}>Clinica</span>
-          <span className="py-1 text-black/50">Preventivi</span>
-        </div>
-        <div data-a="draft" className="mt-2 rounded-lg border border-black/10 bg-white p-3 text-[10px]">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold">Diario clinico · oggi</span>
-            <span data-a="ai" className="rounded-full bg-[#eef0ff] px-1.5 py-0.5 text-[9px] font-semibold text-[#4e40d3]">
-              ✦ Bozza AI
-            </span>
-          </div>
-          <ul className="mt-2 space-y-1.5 leading-snug">
-            {draft.map((d) => (
-              <li key={d} data-a="line" className="flex gap-1.5">
-                <span className="mt-[5px] h-1 w-1 shrink-0 rounded-full bg-[#4e40d3]" />
-                {d}
-              </li>
-            ))}
-          </ul>
-          <div className="relative mt-3 grid text-center text-[10px] font-semibold">
-            <span data-a="pending" className="col-start-1 row-start-1 rounded-md border border-[#4e40d3]/40 py-1.5 text-[#4e40d3] opacity-0">
-              Rileggi e valida
-            </span>
-            <span data-a="ok" className="col-start-1 row-start-1 rounded-md bg-[#16a34a] py-1.5 text-white">
-              ✓ Validato dal dentista
-            </span>
-          </div>
+      <AppWindow active="Home" className="relative sm:absolute sm:inset-0 sm:bottom-12 sm:left-14">
+        <div className="text-[15px] font-bold">Buongiorno</div>
+        <div className="text-[10px] text-black/45">Le pratiche dello studio di oggi</div>
+        <div className="mt-3 space-y-2">
+          {tasks.map((k) => (
+            <div key={k.key} data-a="task" className="flex items-center gap-2.5 rounded-lg border border-black/10 bg-white p-2.5 text-[10px]">
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-[#eef0ff] text-[#4e40d3]">
+                <Icon d={k.icon} className="h-3.5 w-3.5" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center gap-1.5 truncate font-semibold">
+                  {k.t}
+                  {k.ai && <span className="rounded bg-[#eef0ff] px-1 text-[8px] font-bold text-[#4e40d3]">✦ AI</span>}
+                </span>
+                <span className="block truncate text-black/45">{k.d}</span>
+              </span>
+              <span className="grid shrink-0 justify-items-end text-[9px] font-semibold">
+                <span data-a={`p-${k.key}`} className="col-start-1 row-start-1 rounded-full bg-amber-50 px-1.5 py-0.5 text-amber-700 opacity-0">
+                  Da fare
+                </span>
+                <span data-a={`o-${k.key}`} className="col-start-1 row-start-1 rounded-full bg-[#e8f7ee] px-1.5 py-0.5 text-[#16a34a]">
+                  ✓ {k.ok}
+                </span>
+              </span>
+            </div>
+          ))}
         </div>
       </AppWindow>
 
-      {/* Registrazione della visita */}
+      {/* Il paziente firma il consenso dal telefono */}
       <div
-        data-a="rec"
-        className="relative mr-auto mt-4 w-[88%] rounded-xl bg-[#121828] p-3 font-[ui-sans-serif,system-ui,sans-serif] text-white shadow-2xl shadow-black/30 sm:absolute sm:bottom-0 sm:left-0 sm:mt-0 sm:w-[48%]"
+        data-a="phone"
+        className="relative mx-auto mt-4 w-[220px] rounded-[26px] border-[5px] border-[#121828] bg-white p-3.5 font-[ui-sans-serif,system-ui,sans-serif] text-[#1a1f2e] shadow-2xl shadow-black/25 sm:absolute sm:bottom-0 sm:left-0 sm:mt-0"
       >
-        <div className="flex items-center gap-2 text-[10px] font-semibold">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-red-500 motion-reduce:animate-none" />
-          Trascrizione visita
-          <span className="ml-auto font-mono text-white/50">02:14</span>
-        </div>
-        <div className="mt-2 flex h-7 items-center gap-[3px]">
-          {bars.map((h, i) => (
-            <span
-              key={i}
-              data-a="bar"
-              className="wave-bar w-full rounded-full bg-[#dddc00]"
-              style={{ height: `${h}%`, animationDelay: `${(i % 7) * 0.12}s` }}
-            />
+        <div className="mx-auto h-1 w-10 rounded-full bg-black/10" />
+        <div className="mt-3 text-[12px] font-bold leading-snug">Consenso informato</div>
+        <div className="mt-1 space-y-1">
+          {[100, 92, 96, 70].map((w, i) => (
+            <span key={i} className="block h-1.5 rounded-full bg-black/10" style={{ width: `${w}%` }} />
           ))}
         </div>
-        <p data-a="raw" className="mt-2 text-[10px] italic leading-snug text-white/60">
-          &ldquo;…il paziente riferisce dolore sul 46, soprattutto con il freddo, da una settimana circa…&rdquo;
-        </p>
+        <div className="mt-3 text-[10px] text-black/55">Inserisci il codice ricevuto sul telefono</div>
+        <div className="mt-1.5 grid grid-cols-6 gap-1">
+          {["4", "8", "1", "9", "2", "7"].map((d, i) => (
+            <span key={i} data-a="otp" className="grid h-7 place-items-center rounded-md border border-black/15 text-[12px] font-bold">
+              {d}
+            </span>
+          ))}
+        </div>
+        <div className="relative mt-3 rounded-lg bg-[#4e40d3] py-2 text-center text-[11px] font-semibold text-white">
+          Firma il consenso
+          <Tap className="-right-1 -top-1" />
+        </div>
       </div>
     </div>
   );
 }
 
-const scenes = [SceneAgenda, ScenePreventivo, SceneAI];
+const scenes = [SceneAgenda, ScenePreventivo, SceneAdmin];
 
 /** Mostra subito lo stato "prima" (a) e nasconde lo stato "dopo" (b). Il DOM parte dallo stato finale. */
 function before(tl: gsap.core.Timeline, a: Element[], b: Element[]) {
@@ -393,15 +388,14 @@ function build(tl: gsap.core.Timeline, scene: Element, i: number) {
     tl.from(q('[data-a="pay"]'), pop, "+=0.1").from(q('[data-a="payrow"]'), { opacity: 0, y: 8, stagger: 0.1, duration: 0.3 }, "-=0.2");
     swap(tl, q('[data-a="paid-pending"]'), q('[data-a="paid-ok"]'), "+=0.2");
   } else {
-    before(tl, q('[data-a="pending"]'), q('[data-a="ok"]'));
+    const keys = ["c", "f", "t"];
+    keys.forEach((k) => before(tl, q(`[data-a="p-${k}"]`), q(`[data-a="o-${k}"]`)));
     tl.from(q('[data-a="card"]'), pop)
-      .from(q('[data-a="rec"]'), { ...pop, y: 60 }, "-=0.2")
-      .from(q('[data-a="bar"]'), { scaleY: 0.1, stagger: 0.015, duration: 0.3 }, "-=0.3")
-      .from(q('[data-a="raw"]'), { opacity: 0, duration: 0.4 })
-      .from(q('[data-a="draft"]'), { opacity: 0, y: 16, duration: 0.4 }, "+=0.1")
-      .from(q('[data-a="ai"]'), { scale: 0, duration: 0.3, ease: "back.out(3)" }, "-=0.1")
-      .from(q('[data-a="line"]'), { opacity: 0, y: 6, stagger: 0.15, duration: 0.3 });
-    swap(tl, q('[data-a="pending"]'), q('[data-a="ok"]'), "+=0.2");
+      .from(q('[data-a="task"]'), { opacity: 0, x: -12, stagger: 0.1, duration: 0.3 }, "-=0.2")
+      .from(q('[data-a="phone"]'), { ...pop, y: 60 }, "+=0.1")
+      .from(q('[data-a="otp"]'), { opacity: 0, y: -6, stagger: 0.08, duration: 0.2 });
+    tap(tl, q('[data-a="tap"]'), "+=0.1");
+    keys.forEach((k, i) => swap(tl, q(`[data-a="p-${k}"]`), q(`[data-a="o-${k}"]`), i === 0 ? undefined : "+=0.15"));
   }
 }
 

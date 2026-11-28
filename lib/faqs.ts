@@ -5,7 +5,7 @@ export const faqs = [
   },
   {
     q: "L'AI è a pagamento a parte?",
-    a: "No. Nel piano Smart e Clinic l'AI è inclusa. Prepara bozze di piani, preventivi e trascrizioni che il dentista controlla e valida sempre.",
+    a: "No. Nel piano Smart e Clinic l'AI è inclusa. Lavora sulla parte amministrativa: legge le fatture dei fornitori, scrive i testi delle campagne e riassume i numeri del mese. Le decisioni cliniche restano al dentista.",
   },
   {
     q: "Ci sono costi extra?",
