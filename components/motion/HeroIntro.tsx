@@ -23,14 +23,17 @@ export default function HeroIntro({
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
         const hasLines = !!ref.current?.querySelector(".hero-line");
-        gsap.to(".hero-line > span", {
+        // fromTo esplicito: GSAP non deve leggere lo spostamento iniziale dal CSS
+        // (lo convertirebbe in pixel e il titolo resterebbe nascosto).
+        gsap.fromTo(".hero-line > span", { y: 0, yPercent: 110 }, {
+          y: 0,
           yPercent: 0,
           duration: 1.1,
           ease: "power4.out",
           stagger: 0.12,
           delay: 0.1,
         });
-        gsap.to("[data-hero-fade]", {
+        gsap.fromTo("[data-hero-fade]", { opacity: 0, y: 24 }, {
           opacity: 1,
           y: 0,
           duration: 0.9,

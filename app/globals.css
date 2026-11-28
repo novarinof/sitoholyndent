@@ -25,6 +25,17 @@
   opacity: 0;
   transform: translateY(24px);
 }
+/* Rete di sicurezza: se le animazioni non partono, dopo 2,5 s il testo compare comunque. */
+.motion .hero-line > span,
+.motion [data-hero-fade] {
+  animation: hero-failsafe 0s linear 2.5s forwards;
+}
+@keyframes hero-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 
 body {
   background: #ffffff;
