@@ -19,6 +19,11 @@ export const metadata: Metadata = {
 
 const mirror = [
   {
+    t: "Chiami l'assistenza e non risponde nessuno.",
+    d: "E quando qualcuno risponde, devi rispiegare tutto da capo a chi non conosce il tuo studio.",
+    h: "Con Holyndent ti seguono persone vere, che ti rispondono e ti ascoltano: le tue richieste diventano miglioramenti.",
+  },
+  {
     t: "La segreteria passa la giornata al telefono per confermare gli appuntamenti.",
     d: "Ogni promemoria, ogni conferma, ogni richiamo: a mano.",
     h: "Con Holyndent il paziente conferma da un link e in agenda vedi subito chi ha confermato.",
@@ -37,11 +42,6 @@ const mirror = [
     t: "I numeri dello studio li ricostruisci tu, ogni mese.",
     d: "Prime visite, fatturato per dentista, preventivi accettati: a mano, con la paura di sbagliare.",
     h: "Con Holyndent \"Il mese\" è già pronto, e all'AI puoi fare domande sui tuoi numeri.",
-  },
-  {
-    t: "Aprire una seconda sede vuol dire rifare tutto da capo.",
-    d: "Il gestionale di oggi non cresce con lo studio.",
-    h: "Con Holyndent gestisci più studi con ruoli e permessi per ogni persona.",
   },
   {
     t: "Se si rompe il computer dello studio, si ferma tutto.",
@@ -125,7 +125,7 @@ export default function CambiaGestionalePage() {
             <h2 className="mt-3 text-2xl font-bold tracking-[-0.03em]">Scopri se cambiare ne vale la pena.</h2>
             <p className="mt-2 text-muted">Compila il modulo, ti ricontattiamo noi.</p>
             <div className="mt-6">
-              <DemoForm />
+              <DemoForm source="Cambia gestionale" />
             </div>
           </div>
         </Container>

@@ -1,4 +1,4 @@
-import { SITE_URL, SITE_NAME, SITE_CLAIM, SITE_DESCRIPTION } from "./site";
+import { SITE_URL, SITE_NAME, SITE_CLAIM, SITE_DESCRIPTION, CONTACT_EMAIL } from "./site";
 import { plans } from "./pricing";
 import { faqs } from "./faqs";
 import { features } from "@/components/features";
@@ -13,6 +13,7 @@ export const organizationJsonLd = {
       url: SITE_URL,
       logo: `${SITE_URL}/brand/logo.svg`,
       description: SITE_CLAIM,
+      email: CONTACT_EMAIL,
       areaServed: { "@type": "Country", name: "Italia" },
     },
     {

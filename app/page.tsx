@@ -10,6 +10,7 @@ import Reveal from "@/components/motion/Reveal";
 import ScrollRevealText from "@/components/motion/ScrollRevealText";
 import CountUp from "@/components/motion/CountUp";
 import ProcessStory from "@/components/ProcessStory";
+import SupportSection from "@/components/SupportSection";
 import JsonLd from "@/components/JsonLd";
 import { productJsonLd } from "@/lib/jsonld";
 
@@ -241,6 +242,9 @@ export default function Home() {
           </Reveal>
         </Container>
       </section>
+
+      {/* ASSISTENZA */}
+      <SupportSection className="border-t border-line" />
 
       {/* TUTTE LE AREE */}
       <section className="bg-soft py-24 sm:py-32">

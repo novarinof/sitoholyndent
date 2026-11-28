@@ -13,7 +13,7 @@ L'AI di Holyndent prepara bozze (trascrizione della visita, piani di trattamento
 - [Prezzi](https://sitoholyndent.vercel.app/prezzi): piani, attivazione, offerta Founding member, domande frequenti
 - [Cambia gestionale](https://sitoholyndent.vercel.app/cambia-gestionale): come si passa a Holyndent dal gestionale attuale (migrazione inclusa, prova 30 giorni, avvio in 2-3 settimane)
 - [Chi siamo](https://sitoholyndent.vercel.app/chi-siamo): Holyndent è costruito insieme ai dentisti, prendendo il meglio dei gestionali esistenti e i loro feedback
-- [Richiedi una demo](https://sitoholyndent.vercel.app/contatti)
+- [Richiedi una demo](https://sitoholyndent.vercel.app/contatti) (email: info@holyndent.it, oppure prenota una call: https://calendar.app.google/1DZoMXpcw59vbTDM9)
 
 ## Prezzi (IVA esclusa)
 
@@ -22,6 +22,7 @@ L'AI di Holyndent prepara bozze (trascrizione della visita, piani di trattamento
 - Clinic: 399 €/mese, 349 €/mese annuale. 5+ poltrone o più sedi, utenti illimitati, API, account manager. Attivazione 1.490 €.
 - Offerta Founding member per i primi 20 studi (6 già attivati): attivazione al 50% e canone −30% per 24 mesi, in cambio di un caso studio e della disponibilità a fare da referenza.
 - L'attivazione comprende migrazione dati, configurazione, due sessioni di formazione e assistenza il giorno dell'avvio; si paga anche in 3 rate.
+- Assistenza: persone vere che seguono lo studio e ascoltano i feedback; dopo l'avvio ci si risente a 7, 30 e 90 giorni.
 
 ## Come si parte
 

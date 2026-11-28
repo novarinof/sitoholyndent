@@ -15,3 +15,9 @@ export const OG_DEFAULTS = {
 
 /** Link al gestionale per i clienti: da inserire quando sarà pronto. */
 export const LOGIN_URL = "#";
+
+/** Email a cui arrivano le richieste demo e recapito mostrato sul sito. */
+export const CONTACT_EMAIL = "info@holyndent.it";
+
+/** Pagina di prenotazione di Google Calendar per fissare una call. */
+export const BOOKING_URL = "https://calendar.app.google/1DZoMXpcw59vbTDM9";

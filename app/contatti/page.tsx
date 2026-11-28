@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { OG_DEFAULTS } from "@/lib/site";
+import { BOOKING_URL, CONTACT_EMAIL, OG_DEFAULTS } from "@/lib/site";
 import Container from "@/components/Container";
 import PageHero from "@/components/PageHero";
 import DemoForm from "./DemoForm";
@@ -27,17 +27,30 @@ export default function ContattiPage() {
             <DemoForm />
           </div>
           <aside className="space-y-6 lg:col-span-2">
-            {[
-              { t: "Email", v: "info@holyndent.it" },
-              { t: "Telefono", v: "+39 000 000 0000" },
-              { t: "Orari", v: "Lun–Ven, 9:00–18:00" },
-            ].map((c) => (
-              <div key={c.t} className="rounded-3xl border border-line p-6">
-                <div className="text-sm text-muted">{c.t}</div>
-                <div className="mt-1 text-lg font-medium">{c.v}</div>
-              </div>
-            ))}
-            <p className="text-xs text-muted">* Recapiti segnaposto, da sostituire con quelli reali.</p>
+            <div className="rounded-3xl bg-ink p-7 text-white">
+              <h2 className="text-2xl font-bold tracking-tight">Scegli tu giorno e orario.</h2>
+              <p className="mt-2 text-white/70">
+                Prenota direttamente una call nel nostro calendario: 45 minuti online, senza impegno.
+              </p>
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-lime px-5 py-3 text-sm font-semibold text-ink transition hover:bg-lime-600"
+              >
+                Prenota una call →
+              </a>
+            </div>
+            <div className="rounded-3xl border border-line p-6">
+              <div className="text-sm text-muted">Email</div>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="mt-1 block text-lg font-medium hover:underline">
+                {CONTACT_EMAIL}
+              </a>
+            </div>
+            <div className="rounded-3xl border border-line p-6">
+              <div className="text-sm text-muted">Orari</div>
+              <div className="mt-1 text-lg font-medium">Lun–Ven, 9:00–18:00</div>
+            </div>
           </aside>
         </div>
       </Container>
