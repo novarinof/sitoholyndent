@@ -54,7 +54,6 @@ export const productJsonLd = {
   audience: { "@type": "BusinessAudience", audienceType: "Studi dentistici da 1 a 10 operatori" },
   publisher: { "@id": `${SITE_URL}/#organization` },
   featureList: features.map((f) => `${f.title}: ${f.short}`),
-  screenshot: `${SITE_URL}/screens/01-home-dashboard.jpg`,
   offers: plans.map((p) => ({
     "@type": "Offer",
     name: `Piano ${p.name}`,

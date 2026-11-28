@@ -30,20 +30,27 @@ export function AppWindow({
   sub,
   className = "",
   dataA = "card",
+  bare = false,
+  subActive = 0,
   children,
 }: {
   active: string;
   sub?: string[];
   className?: string;
   dataA?: string;
+  /** Senza bordo e ombra, a tutta altezza, barra laterale sempre visibile (per le schermate in cornice). */
+  bare?: boolean;
+  subActive?: number;
   children: React.ReactNode;
 }) {
   return (
     <div
       data-a={dataA}
-      className={`flex overflow-hidden rounded-2xl border border-black/10 bg-white font-[ui-sans-serif,system-ui,-apple-system,'Segoe_UI',sans-serif] text-[#1a1f2e] shadow-2xl shadow-black/15 ${className}`}
+      className={`flex overflow-hidden bg-white font-[ui-sans-serif,system-ui,-apple-system,'Segoe_UI',sans-serif] text-[#1a1f2e] ${
+        bare ? "h-full" : "rounded-2xl border border-black/10 shadow-2xl shadow-black/15"
+      } ${className}`}
     >
-      <aside className={`${NAVY} hidden w-[132px] shrink-0 flex-col px-2 py-3 text-white sm:flex`}>
+      <aside className={`${NAVY} ${bare ? "flex" : "hidden sm:flex"} w-[132px] shrink-0 flex-col px-2 py-3 text-white`}>
         <div className="flex items-center gap-2 px-1.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/mark.svg" alt="" className="h-6 w-6 rounded-md bg-white p-0.5" />
@@ -69,7 +76,7 @@ export function AppWindow({
                 sub?.map((x, i) => (
                   <div
                     key={x}
-                    className={`ml-3 mt-0.5 rounded-md px-2 py-1 text-[9px] ${i === 0 ? `${INDIGO} text-white` : "text-white/65"}`}
+                    className={`ml-3 mt-0.5 rounded-md px-2 py-1 text-[9px] ${i === subActive ? `${INDIGO} text-white` : "text-white/65"}`}
                   >
                     {x}
                   </div>
