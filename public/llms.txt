@@ -11,6 +11,7 @@ L'AI di Holyndent prepara bozze (trascrizione della visita, piani di trattamento
 - [Home](https://sitoholyndent.vercel.app/): panoramica del prodotto
 - [Funzionalità](https://sitoholyndent.vercel.app/funzionalita): agenda, pazienti e cartella clinica, preventivi e incassi, comunicazione, magazzino e laboratorio, analisi e AI, impostazioni e privacy
 - [Prezzi](https://sitoholyndent.vercel.app/prezzi): piani, attivazione, offerta Founding member, domande frequenti
+- [Chi siamo](https://sitoholyndent.vercel.app/chi-siamo): Holyndent è costruito insieme ai dentisti, prendendo il meglio dei gestionali esistenti e i loro feedback
 - [Richiedi una demo](https://sitoholyndent.vercel.app/contatti)
 
 ## Prezzi (IVA esclusa)
@@ -18,6 +19,7 @@ L'AI di Holyndent prepara bozze (trascrizione della visita, piani di trattamento
 - Essenziale: 149 €/mese, 129 €/mese con fatturazione annuale. 1-2 poltrone, fino a 4 utenti. Attivazione 690 €.
 - Smart (consigliato): 239 €/mese, 209 €/mese annuale. Fino a 4 poltrone, 10 utenti, AI inclusa, recall e comunicazioni, WhatsApp (300 conversazioni/mese), analisi, magazzino. Attivazione 990 €.
 - Clinic: 399 €/mese, 349 €/mese annuale. 5+ poltrone o più sedi, utenti illimitati, API, account manager. Attivazione 1.490 €.
+- Offerta Founding member per i primi 20 studi (6 già attivati): attivazione al 50% e canone −30% per 24 mesi, in cambio di un caso studio e della disponibilità a fare da referenza.
 - L'attivazione comprende migrazione dati, configurazione, due sessioni di formazione e assistenza il giorno dell'avvio; si paga anche in 3 rate.
 
 ## Come si parte

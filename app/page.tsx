@@ -9,6 +9,7 @@ import ScrollTilt from "@/components/motion/ScrollTilt";
 import Reveal from "@/components/motion/Reveal";
 import ScrollRevealText from "@/components/motion/ScrollRevealText";
 import CountUp from "@/components/motion/CountUp";
+import ProcessStory from "@/components/ProcessStory";
 import JsonLd from "@/components/JsonLd";
 import { productJsonLd } from "@/lib/jsonld";
 
@@ -75,12 +76,33 @@ export default function Home() {
                 <CountUp
                   to={s.to}
                   suffix={s.suffix}
-                  className="block text-5xl font-semibold tabular-nums tracking-tight sm:text-6xl"
+                  className="block whitespace-nowrap text-5xl font-bold tabular-nums tracking-[-0.03em] sm:text-2xl md:text-3xl lg:text-5xl"
                 />
                 <p className="mx-auto mt-3 max-w-[16rem] text-muted">{s.t}</p>
               </div>
             ))}
           </Reveal>
+        </Container>
+      </section>
+
+      {/* COME TI AIUTA: processi animati */}
+      <section className="pb-24 sm:pb-32">
+        <Container>
+          <Reveal className="mb-14 grid items-end gap-6 lg:grid-cols-2">
+            <div>
+              <p className="eyebrow">Come ti aiuta</p>
+              <h2 className="mt-5 text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
+                I tuoi processi.
+                <br />
+                <span className="font-semibold italic text-muted">Più leggeri, ogni giorno.</span>
+              </h2>
+            </div>
+            <p className="max-w-md text-lg leading-relaxed text-muted lg:justify-self-end">
+              Tre momenti della giornata di uno studio, e come Holyndent li semplifica. Scorri per
+              vederli.
+            </p>
+          </Reveal>
+          <ProcessStory />
         </Container>
       </section>
 

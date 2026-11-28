@@ -5,6 +5,7 @@ import PageHero from "@/components/PageHero";
 import Button from "@/components/Button";
 import Reveal from "@/components/motion/Reveal";
 import PricingPlans from "./PricingPlans";
+import { FOUNDING } from "@/lib/pricing";
 import { faqs } from "@/lib/faqs";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumb, faqJsonLd, productJsonLd } from "@/lib/jsonld";
@@ -46,18 +47,37 @@ export default function PrezziPage() {
         <Reveal>
           <div className="grid items-center gap-8 rounded-[32px] bg-lime p-8 text-ink sm:p-12 lg:grid-cols-3">
             <div className="lg:col-span-2">
-              <p className="text-sm font-semibold uppercase tracking-wider text-ink/60">Founding member</p>
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink/60">Founding member</p>
               <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
-                Per i primi 30 studi: attivazione a metà prezzo e canone −30% per 24 mesi.
+                Per i primi {FOUNDING.total} studi: attivazione a metà prezzo e canone −30% per 24 mesi.
               </h2>
               <p className="mt-4 text-lg text-ink/75">
                 In cambio ti chiediamo di raccontare la tua esperienza in un caso studio e di fare da
                 referenza per altri colleghi.
               </p>
             </div>
-            <div className="lg:text-right">
-              <Button href="/contatti" variant="dark">
-                Candida il tuo studio
+            <div className="rounded-3xl bg-ink p-6 text-white">
+              <div className="flex items-baseline justify-between">
+                <span className="text-4xl font-bold tabular-nums">
+                  {FOUNDING.active}
+                  <span className="text-xl text-white/50">/{FOUNDING.total}</span>
+                </span>
+                <span className="text-sm text-white/60">studi già attivati</span>
+              </div>
+              <div
+                className="mt-4 flex gap-1"
+                role="img"
+                aria-label={`${FOUNDING.active} posti su ${FOUNDING.total} già occupati`}
+              >
+                {Array.from({ length: FOUNDING.total }, (_, i) => (
+                  <span key={i} className={`h-2 flex-1 rounded-full ${i < FOUNDING.active ? "bg-lime" : "bg-white/15"}`} />
+                ))}
+              </div>
+              <p className="mt-3 text-sm text-white/60">
+                Restano {FOUNDING.total - FOUNDING.active} posti.
+              </p>
+              <Button href="/contatti" variant="primary" className="mt-6 w-full">
+                Candida il tuo studio →
               </Button>
             </div>
           </div>

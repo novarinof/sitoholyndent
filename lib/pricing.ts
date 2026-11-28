@@ -39,3 +39,6 @@ export const plans = [
     highlight: false,
   },
 ];
+
+/** Offerta Founding member: aggiornare "active" quando si attivano nuovi studi. */
+export const FOUNDING = { total: 20, active: 6 };

@@ -12,3 +12,6 @@ export const OG_DEFAULTS = {
   siteName: SITE_NAME,
   images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${SITE_NAME}: ${SITE_CLAIM}` }],
 };
+
+/** Link al gestionale per i clienti: da inserire quando sarà pronto. */
+export const LOGIN_URL = "#";

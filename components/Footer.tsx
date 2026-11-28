@@ -14,6 +14,7 @@ const columns = [
   {
     title: "Azienda",
     links: [
+      { href: "/chi-siamo", label: "Chi siamo" },
       { href: "/contatti", label: "Contatti" },
       { href: "#", label: "Privacy policy" },
       { href: "#", label: "Cookie policy" },
