@@ -64,15 +64,17 @@ export const productJsonLd = {
   })),
 };
 
-export const faqJsonLd = {
+export const faqPage = (list: { q: string; a: string }[]) => ({
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: faqs.map((f) => ({
+  mainEntity: list.map((f) => ({
     "@type": "Question",
     name: f.q,
     acceptedAnswer: { "@type": "Answer", text: f.a },
   })),
-};
+});
+
+export const faqJsonLd = faqPage(faqs);
 
 export const breadcrumb = (name: string, path: string) => ({
   "@context": "https://schema.org",

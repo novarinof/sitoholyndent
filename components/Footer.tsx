@@ -8,6 +8,7 @@ const columns = [
     links: [
       { href: "/funzionalita", label: "Funzionalità" },
       { href: "/prezzi", label: "Prezzi" },
+      { href: "/cambia-gestionale", label: "Cambia gestionale" },
       { href: "/contatti", label: "Richiedi una demo" },
     ],
   },
