@@ -120,7 +120,8 @@ export default function Home() {
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-muted">
               L'odontogramma interattivo mostra in un colpo d'occhio cosa è stato eseguito, cosa è
-              preventivato e dove ci sono impianti. Dentatura permanente, mista, decidua e superfici.
+              preventivato, i denti estratti, le otturazioni e le sigillature. Dentatura permanente e
+              decidua, superficie per superficie.
             </p>
           </Reveal>
           <div className="mt-14 sm:mt-20">

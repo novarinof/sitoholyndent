@@ -314,93 +314,20 @@ export function PatientScreen() {
 
 /* ---------------- Odontogramma ---------------- */
 
-const UP = [18, 17, 16, 15, 14, 13, 12, 11, 21, 22, 23, 24, 25, 26, 27, 28];
-const DOWN = [48, 47, 46, 45, 44, 43, 42, 41, 31, 32, 33, 34, 35, 36, 37, 38];
-const DONE = new Set([16, 26, 46, 24]);
-const PLAN = new Set([36, 14]);
-const IMPL = new Set([37]);
-const MISSING = new Set([18, 48]);
-
-function Tooth({ n, up }: { n: number; up: boolean }) {
-  const molar = [6, 7, 8].includes(n % 10);
-  const pre = [4, 5].includes(n % 10);
-  const w = molar ? 30 : pre ? 24 : 20;
-  const state = MISSING.has(n) ? "missing" : IMPL.has(n) ? "impl" : DONE.has(n) ? "done" : PLAN.has(n) ? "plan" : "ok";
-  const fill = { done: "#dcfce7", plan: "#ffffff", impl: "#e5e7eb", ok: "#ffffff", missing: "transparent" }[state];
-  const stroke = { done: "#16a34a", plan: "#4e40d3", impl: "#6b7280", ok: "#cbd0da", missing: "#e5e7eb" }[state];
-  return (
-    <div className={`flex flex-col items-center gap-1 ${up ? "" : "flex-col-reverse"}`}>
-      <span className="text-[8px] font-semibold text-black/45">{n}</span>
-      <svg width={w} height="44" viewBox={`0 0 ${w} 44`}>
-        <path
-          d={
-            up
-              ? `M2 30 Q${w / 2} 44 ${w - 2} 30 L${w - 4} 6 Q${w / 2} 0 4 6 Z`
-              : `M2 14 Q${w / 2} 0 ${w - 2} 14 L${w - 4} 38 Q${w / 2} 44 4 38 Z`
-          }
-          fill={fill}
-          stroke={stroke}
-          strokeWidth="1.5"
-          strokeDasharray={state === "plan" || state === "missing" ? "3 2" : undefined}
-        />
-        {state === "impl" && <circle cx={w / 2} cy="22" r="4" fill="#6b7280" />}
-        {state === "done" && <rect x={w / 2 - 4} y={up ? 26 : 10} width="8" height="8" rx="2" fill="#16a34a" />}
-        {state === "plan" && <rect x={w / 2 - 4} y={up ? 26 : 10} width="8" height="8" rx="2" fill="#4e40d3" />}
-      </svg>
-    </div>
-  );
-}
-
 export function OdontogramScreen() {
   return (
     <AppWindow bare active="Pazienti" sub={PAZ}>
-      <PatientHeader />
       <Tabs active="Clinica" />
-      <div className="mt-2 grid grid-cols-4 gap-2">
-        <Card className="col-span-3 p-3">
-          <div className="flex items-center justify-between text-[11px] font-bold">
-            Odontogramma
-            <span className="flex overflow-hidden rounded-md border border-black/10 text-[9px] font-normal">
-              <span className="bg-[#f1f2f5] px-1.5 py-0.5 font-semibold">Permanente</span>
-              <span className="px-1.5 py-0.5 text-black/50">Mista</span>
-              <span className="px-1.5 py-0.5 text-black/50">Decidua</span>
-            </span>
-          </div>
-          <div className="mt-2 flex justify-center gap-[3px]">
-            {UP.map((n) => (
-              <Tooth key={n} n={n} up />
-            ))}
-          </div>
-          <div className="mx-auto my-1.5 h-px w-[92%] bg-black/10" />
-          <div className="flex justify-center gap-[3px]">
-            {DOWN.map((n) => (
-              <Tooth key={n} n={n} up={false} />
-            ))}
-          </div>
-          <div className="mt-3 flex justify-center gap-4 text-[9px] text-black/55">
-            <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-[#16a34a]" /> Eseguito</span>
-            <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-[#4e40d3]" /> Preventivato</span>
-            <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-[#6b7280]" /> Impianto</span>
-            <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm border border-dashed border-black/30" /> Assente</span>
-          </div>
-        </Card>
-        <Card className="p-3 text-[9px]">
-          <div className="text-[11px] font-bold">Prestazioni</div>
-          {[
-            ["16", "Otturazione", "green", "Eseguito"],
-            ["26", "Otturazione", "green", "Eseguito"],
-            ["46", "Corona", "green", "Eseguito"],
-            ["36", "Impianto", "indigo", "Preventivato"],
-            ["14", "Otturazione", "indigo", "Preventivato"],
-          ].map(([t, p, tone, s]) => (
-            <div key={t + p} className="mt-1.5 flex items-center gap-1.5">
-              <Pill tone="indigo">{t}</Pill>
-              <span className="flex-1">{p}</span>
-              <Pill tone={tone as "green"}>{s}</Pill>
-            </div>
-          ))}
-        </Card>
-      </div>
+      <Card className="mt-2 flex h-[405px] items-center justify-center p-1.5">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/screens/odontogramma.webp"
+          alt=""
+          className="h-full w-auto max-w-full object-contain"
+          loading="lazy"
+          decoding="async"
+        />
+      </Card>
     </AppWindow>
   );
 }
