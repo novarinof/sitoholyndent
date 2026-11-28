@@ -11,6 +11,8 @@ import ScrollRevealText from "@/components/motion/ScrollRevealText";
 import CountUp from "@/components/motion/CountUp";
 import ProcessStory from "@/components/ProcessStory";
 import SupportSection from "@/components/SupportSection";
+import CampaignFocus from "@/components/CampaignFocus";
+import ManagementFocus from "@/components/ManagementFocus";
 import JsonLd from "@/components/JsonLd";
 import { productJsonLd } from "@/lib/jsonld";
 
@@ -21,7 +23,7 @@ const facts = [
 ];
 
 const aiQuestions = [
-  "Quanto abbiamo speso di laboratorio quest'anno?",
+  "Quale dentista ha il margine più alto?",
   "Com'è andato il mese rispetto a ottobre?",
   "Quanti preventivi aspettano una risposta?",
 ];
@@ -130,65 +132,82 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* WHATSAPP */}
+      {/* COMUNICAZIONE */}
       <section className="py-24 sm:py-32">
-        <Container className="grid items-center gap-14 lg:grid-cols-2">
-          <Reveal>
-            <p className="eyebrow">
-              Conferme automatiche
-              <span className="rounded-full bg-lime px-2.5 py-0.5 text-xs font-semibold text-ink">In arrivo</span>
-            </p>
-            <h2 className="mt-4 text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
-              Gli appuntamenti si confermano da soli.
+        <Container className="grid items-center gap-14 lg:grid-cols-5 lg:gap-16">
+          <Reveal className="lg:col-span-2">
+            <p className="eyebrow">Comunicazione</p>
+            <h2 className="mt-5 text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
+              Il messaggio giusto.
+              <br />
+              <span className="font-semibold italic text-muted">Ai pazienti giusti.</span>
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-muted">
-              Holyndent scrive ai pazienti al posto tuo, anche su WhatsApp Business. Il paziente
-              conferma con un tocco, oppure chiede di spostare. Meno buchi in agenda, meno telefonate
-              in segreteria.
+              Scegli a chi scrivere: a tutti, solo a chi è da richiamare, oppure in base ai dati. L&apos;AI scrive il
+              testo e prepara un messaggio personalizzato per ogni paziente. Tu rileggi e approvi.
             </p>
-            <ol className="mt-8 space-y-4">
+            <ol className="mt-8 divide-y divide-line rounded-3xl border border-line">
               {[
-                ["3 giorni prima", "Promemoria dell'appuntamento"],
-                ["Il giorno prima", "Sollecito a chi non ha ancora confermato"],
-                ["Senza risposta", "L'appuntamento si libera per un altro paziente"],
-              ].map(([when, what], i) => (
-                <li key={when} className="flex gap-4">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#25d366]/15 text-sm font-semibold text-[#128c4b]">
-                    {i + 1}
-                  </span>
+                ["Tutti i pazienti", "Auguri, chiusure estive, novità dello studio"],
+                ["Solo chi è da richiamare", "Controlli e richiami scaduti, in un clic"],
+                ["In base ai dati", "Per esempio chi non fa l'igiene da più di 6 mesi"],
+              ].map(([t, d], i) => (
+                <li key={t} className="flex gap-5 p-5">
+                  <span className="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>
                   <div>
-                    <div className="font-medium">{when}</div>
-                    <div className="text-muted">{what}</div>
+                    <div className="font-bold">{t}</div>
+                    <div className="text-muted">{d}</div>
                   </div>
                 </li>
               ))}
             </ol>
+            <p className="mt-6 inline-flex flex-wrap items-center gap-2 text-sm text-muted">
+              <span className="rounded-full bg-lime px-2.5 py-0.5 text-xs font-semibold text-ink">In arrivo</span>
+              Invii automatici programmati e WhatsApp Business ufficiale
+            </p>
           </Reveal>
-          <Reveal>
-            <WindowFrame
-              src="/screens/08-promemoria-automatici.jpg"
-              alt="Flusso automatico di conferma appuntamento via WhatsApp"
-            />
-          </Reveal>
+          <div className="min-w-0 rounded-[28px] bg-[radial-gradient(80%_80%_at_70%_20%,#f4f4d6,#f1f2f6)] p-4 sm:p-7 lg:col-span-3">
+            <CampaignFocus />
+          </div>
         </Container>
       </section>
 
-      {/* AI */}
-      <section className="overflow-hidden bg-ink py-28 text-white sm:py-40">
+      {/* CONTROLLO DI GESTIONE */}
+      <section className="overflow-hidden bg-ink py-28 text-white sm:py-36">
         <Container>
-          <div className="text-center">
-            <p className="eyebrow !text-lime">Intelligenza artificiale</p>
-            <ScrollRevealText
-              as="h2"
-              text="Chiedi ai tuoi numeri. L'AI ti risponde."
-              className="mx-auto mt-4 max-w-4xl text-4xl font-bold leading-tight tracking-[-0.03em] sm:text-6xl"
-            />
-            <p className="mx-auto mt-8 max-w-2xl text-lg text-white/70">
-              Scrive il riassunto del mese e risponde alle tue domande usando solo dati calcolati dal
-              gestionale. In studio prepara bozze di piani di cura e preventivi e trascrive la visita:
-              l'AI scrive, il dentista controlla e valida.
+          <div className="grid items-end gap-6 lg:grid-cols-2">
+            <div>
+              <p className="eyebrow !text-lime">Controllo di gestione</p>
+              <ScrollRevealText
+                as="h2"
+                text="Sai come va lo studio. Ogni giorno, non a fine anno."
+                className="mt-5 max-w-3xl text-4xl font-bold leading-tight tracking-[-0.03em] sm:text-6xl"
+              />
+            </div>
+            <p className="max-w-md text-lg leading-relaxed text-white/70 lg:justify-self-end">
+              Produzione, incassi, costi e margine si calcolano da soli. L&apos;AI scrive il riassunto del mese e
+              risponde alle tue domande usando solo i numeri del gestionale.
             </p>
           </div>
+          <div className="mt-14 sm:mt-16">
+            <ManagementFocus />
+          </div>
+          <Reveal className="mt-14 grid gap-px overflow-hidden rounded-3xl bg-white/10 sm:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
+            {[
+              ["Produzione, fatturato e incassi", "Mese per mese, con il confronto sull'anno prima."],
+              ["Margini", "Per dentista e per prestazione: sai cosa rende davvero."],
+              ["Preventivi", "Da prima visita a preventivo accettato, dentista per dentista."],
+              ["Agenda", "Quanto è piena, ore libere, mancate presenze e produzione persa."],
+              ["Pazienti", "Attivi, a rischio e persi, e da dove arrivano i nuovi."],
+              ["Commercialista", "Prima nota, Excel, PDF e XML pronti in un pacchetto."],
+            ].map(([t, d], i) => (
+              <div key={t} className="bg-ink p-7">
+                <span className="font-mono text-xs text-white/40">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-5 text-lg font-bold">{t}</h3>
+                <p className="mt-1.5 leading-relaxed text-white/60">{d}</p>
+              </div>
+            ))}
+          </Reveal>
           <Reveal className="mt-12 flex flex-wrap justify-center gap-3" stagger={0.12}>
             {aiQuestions.map((q) => (
               <span
@@ -199,14 +218,6 @@ export default function Home() {
               </span>
             ))}
           </Reveal>
-          <div className="mt-16 sm:mt-20">
-            <ScrollTilt>
-              <LaptopFrame
-                src="/screens/11-analisi-mese-ai.jpg"
-                alt="Il mese dello studio con riassunto dell'AI e domande sui numeri"
-              />
-            </ScrollTilt>
-          </div>
         </Container>
       </section>
 

@@ -76,7 +76,8 @@ export const features: Feature[] = [
       "Il paziente conferma l'appuntamento da un link e riceve i richiami al momento giusto. Meno buchi in agenda, meno telefonate.",
     bullets: [
       "Il paziente conferma da un link, oppure chiede di spostare l'appuntamento",
-      "Recall e campagne per segmenti di pazienti, con testo generato dall'AI e personalizzato",
+      "Scrivi a tutti i pazienti, solo a chi è da richiamare o in base ai dati (per esempio chi non fa l'igiene da più di 6 mesi)",
+      "L'AI scrive il testo e prepara un messaggio personalizzato per ogni paziente, da rileggere e approvare",
       "Questionari di soddisfazione",
       "Messaggi promozionali solo a chi ha dato il consenso, con link per disiscriversi",
       "Modelli di messaggio e storico delle comunicazioni",
@@ -109,7 +110,7 @@ export const features: Feature[] = [
   },
   {
     id: "analisi",
-    title: "Analisi e AI sui numeri",
+    title: "Controllo di gestione e AI sui numeri",
     short: "Il mese dello studio in breve, e un'AI che risponde alle tue domande sui numeri.",
     intro:
       "Produzione, incassi, margini, pazienti e preventivi in pagine chiare. L'AI scrive il riassunto del mese e risponde a domande come \"quanto abbiamo speso di laboratorio quest'anno?\", usando solo dati calcolati.",
@@ -119,6 +120,8 @@ export const features: Feature[] = [
       "Produzione e fatturato mese per mese, margini per medico e prestazione",
       "Pazienti attivi, a rischio e persi, e da dove arrivano i nuovi",
       "Conversione da prima visita a preventivo accettato, per dentista",
+      "Agenda: quanto è piena, ore libere, mancate presenze e produzione persa",
+      "Compensi dei collaboratori calcolati in automatico",
       "Pacchetto per il commercialista: prima nota, Excel, PDF, XML",
     ],
     icon: "📈",

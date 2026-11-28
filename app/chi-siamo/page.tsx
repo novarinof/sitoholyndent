@@ -108,6 +108,8 @@ export default function ChiSiamoPage() {
             <div className="relative grid gap-12 lg:grid-cols-5 lg:gap-16">
               <div className="lg:col-span-3">
                 <div className="flex flex-wrap items-center gap-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/brand/holyn-mark.svg" alt="" width={25} height={28} className="h-7 w-auto" />
                   <span className="text-lg font-bold">Holyn AI</span>
                   <span className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/70">
                     L&apos;azienda dietro Holyndent
@@ -121,16 +123,24 @@ export default function ChiSiamoPage() {
                   workshop, automazioni e software su misura che producono risultati ogni giorno. Holyndent è
                   il prodotto dedicato agli studi dentistici, costruito e seguito dallo stesso team.
                 </p>
+                <a
+                  href="https://www.holyn.it/"
+                  target="_blank"
+                  rel="noopener"
+                  className="mt-10 inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3.5 font-semibold text-ink transition hover:bg-lime-600"
+                >
+                  Scopri Holyn AI →
+                </a>
               </div>
               <div className="lg:col-span-2 lg:border-l lg:border-white/10 lg:pl-12">
                 <div className="divide-y divide-white/10">
                   {[
-                    { t: "Workshop", d: "per portare l'AI nel lavoro di ogni giorno" },
-                    { t: "Automazioni", d: "che tolgono i passaggi ripetitivi" },
-                    { t: "Software su misura", d: "costruito e gestito dallo stesso team" },
+                    { t: "50+", d: "progetti AI completati" },
+                    { t: "200h", d: "risparmio medio al mese per cliente" },
+                    { t: "5+", d: "anni di esperienza nell'AI" },
                   ].map((h) => (
                     <div key={h.t} className="py-6 first:pt-0 last:pb-0">
-                      <div className="text-2xl font-bold tracking-[-0.02em] text-lime sm:text-3xl">{h.t}</div>
+                      <div className="text-4xl font-bold tracking-[-0.03em] text-lime sm:text-5xl">{h.t}</div>
                       <p className="mt-2 text-white/60">{h.d}</p>
                     </div>
                   ))}
