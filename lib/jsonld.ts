@@ -14,6 +14,7 @@ export const organizationJsonLd = {
       logo: `${SITE_URL}/brand/logo.svg`,
       description: SITE_CLAIM,
       email: CONTACT_EMAIL,
+      parentOrganization: { "@type": "Organization", name: "Holyn AI" },
       areaServed: { "@type": "Country", name: "Italia" },
     },
     {
