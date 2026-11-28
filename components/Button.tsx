@@ -18,7 +18,7 @@ export default function Button({ href, children, variant = "primary", className 
   return (
     <Link
       href={href}
-      className={`inline-flex items-center justify-center rounded-full px-6 py-3 text-[15px] font-medium transition ${styles[variant]} ${className}`}
+      className={`inline-flex items-center justify-center rounded-full px-6 py-3 text-[15px] font-semibold transition ${styles[variant]} ${className}`}
     >
       {children}
     </Link>

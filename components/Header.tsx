@@ -38,9 +38,9 @@ export default function Header() {
         <div className="hidden md:block">
           <Link
             href="/contatti"
-            className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-white transition hover:bg-ink/85"
+            className="rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-lime-600"
           >
-            Richiedi una demo
+            Richiedi una demo →
           </Link>
         </div>
 
@@ -77,7 +77,7 @@ export default function Header() {
           <Link
             href="/contatti"
             onClick={() => setOpen(false)}
-            className="mt-6 block rounded-full bg-ink py-3 text-center font-medium text-white"
+            className="mt-6 block rounded-full bg-lime py-3 text-center font-semibold text-ink"
           >
             Richiedi una demo
           </Link>

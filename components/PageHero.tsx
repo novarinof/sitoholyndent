@@ -14,7 +14,7 @@ export default function PageHero({
     <section className="pt-20 pb-12 sm:pt-28 sm:pb-16">
       <Container className="text-center">
         <HeroIntro>
-          <p data-hero-fade className="text-sm font-medium text-brand-600">
+          <p data-hero-fade className="eyebrow justify-center">
             {eyebrow}
           </p>
           <h1

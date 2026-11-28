@@ -15,7 +15,7 @@ import { productJsonLd } from "@/lib/jsonld";
 const facts = [
   { to: 3, suffix: " sedute", t: "di igiene recuperate al mese dai recall pagano l'abbonamento" },
   { to: 30, suffix: " giorni", t: "di prova con i pazienti del tuo studio importati" },
-  { to: 0, suffix: " installazioni", t: "tutto in cloud, accessibile da ovunque" },
+  { to: 100, suffix: "% cloud", t: "niente da installare, accessibile da ovunque" },
 ];
 
 const aiQuestions = [
@@ -30,9 +30,9 @@ export default function Home() {
       <JsonLd data={productJsonLd} />
       {/* HERO */}
       <section className="relative overflow-hidden pt-20 sm:pt-32">
-        <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[640px] bg-[radial-gradient(60%_60%_at_50%_0%,var(--color-brand-50),transparent)]" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[640px] bg-[radial-gradient(60%_60%_at_50%_0%,#f4f4ec,transparent)]" />
         <HeroIntro className="mx-auto w-full max-w-6xl px-5 text-center sm:px-8">
-          <p data-hero-fade className="text-sm font-medium text-brand-600">
+          <p data-hero-fade className="eyebrow justify-center">
             Il gestionale cloud per studi dentistici nato con l'AI
           </p>
           <h1 className="mx-auto mt-5 max-w-4xl text-5xl font-bold leading-[1.05] tracking-[-0.035em] sm:text-7xl lg:text-[5.5rem]">
@@ -48,7 +48,7 @@ export default function Home() {
             Con l'AI inclusa nel piano, non come modulo a parte.
           </p>
           <div data-hero-fade className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button href="/contatti">Richiedi una demo gratuita</Button>
+            <Button href="/contatti">Richiedi una demo gratuita →</Button>
             <Button href="/funzionalita" variant="secondary">
               Scopri le funzionalità
             </Button>
@@ -88,11 +88,11 @@ export default function Home() {
       <section className="bg-soft py-24 sm:py-32">
         <Container>
           <Reveal className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-medium text-brand-600">Cartella clinica</p>
+            <p className="eyebrow justify-center">Cartella clinica</p>
             <h2 className="mt-4 text-4xl font-bold tracking-[-0.03em] sm:text-6xl">
               Ogni dente.
               <br />
-              <span className="text-muted">Tutta la sua storia.</span>
+              <span className="font-semibold italic text-muted">Tutta la sua storia.</span>
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-muted">
               L'odontogramma interattivo mostra in un colpo d'occhio cosa è stato eseguito, cosa è
@@ -111,7 +111,7 @@ export default function Home() {
       <section className="py-24 sm:py-32">
         <Container className="grid items-center gap-14 lg:grid-cols-2">
           <Reveal>
-            <p className="flex items-center gap-2 text-sm font-medium text-brand-600">
+            <p className="eyebrow">
               Conferme automatiche
               <span className="rounded-full bg-lime px-2.5 py-0.5 text-xs font-semibold text-ink">In arrivo</span>
             </p>
@@ -154,7 +154,7 @@ export default function Home() {
       <section className="overflow-hidden bg-ink py-28 text-white sm:py-40">
         <Container>
           <div className="text-center">
-            <p className="text-sm font-medium text-lime">Intelligenza artificiale</p>
+            <p className="eyebrow !text-lime">Intelligenza artificiale</p>
             <ScrollRevealText
               as="h2"
               text="Chiedi ai tuoi numeri. L'AI ti risponde."
@@ -194,7 +194,7 @@ export default function Home() {
             <h2 className="text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
               Sai sempre chi deve pagare.
               <br />
-              <span className="text-muted">E quali preventivi chiudere.</span>
+              <span className="font-semibold italic text-muted">E quali preventivi chiudere.</span>
             </h2>
           </Reveal>
           <Reveal className="mt-14 grid gap-6 lg:grid-cols-2" stagger={0.15}>
@@ -223,34 +223,45 @@ export default function Home() {
       {/* TUTTE LE AREE */}
       <section className="bg-soft py-24 sm:py-32">
         <Container>
-          <Reveal className="max-w-2xl">
-            <h2 className="text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
+          <Reveal className="grid items-end gap-6 lg:grid-cols-2">
+            <div>
+            <p className="eyebrow">Funzionalità</p>
+            <h2 className="mt-5 text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
               Tutto ciò che serve.
               <br />
-              <span className="text-muted">Niente di superfluo.</span>
+              <span className="font-semibold italic text-muted">Niente di superfluo.</span>
             </h2>
+            </div>
+            <p className="max-w-md text-lg leading-relaxed text-muted lg:justify-self-end">
+              Sette aree che lavorano insieme, dall'agenda al pacchetto per il commercialista. Con
+              l'AI dove serve davvero.
+            </p>
           </Reveal>
-          <Reveal className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((f) => (
+          <Reveal className="mt-14 grid overflow-hidden rounded-3xl border border-line bg-white sm:grid-cols-2 lg:grid-cols-4">
+            {features.map((f, i) => (
               <Link
                 key={f.id}
                 href={`/funzionalita#${f.id}`}
-                className="group rounded-3xl bg-white p-8 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-600/5"
+                className="group flex flex-col border-b border-line p-7 transition hover:bg-soft sm:border-r"
               >
-                <div className="text-3xl">{f.icon}</div>
-                <h3 className="mt-6 text-xl font-semibold">{f.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted">{f.short}</p>
-                <span className="mt-6 inline-block text-sm font-medium text-brand-600 group-hover:underline">
+                <div className="flex items-center justify-between font-mono text-xs text-muted">
+                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  <span className="h-1.5 w-1.5 rounded-full bg-ink transition group-hover:bg-lime" />
+                </div>
+                <h3 className="mt-8 text-lg font-bold leading-snug">{f.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{f.short}</p>
+                <span className="mt-6 text-sm font-semibold underline-offset-4 group-hover:underline">
                   Scopri di più →
                 </span>
               </Link>
             ))}
             <Link
               href="/contatti"
-              className="flex flex-col justify-between rounded-3xl bg-lime p-8 text-ink transition hover:-translate-y-1 hover:bg-lime-600"
+              className="flex flex-col justify-between bg-lime p-7 text-ink transition hover:bg-lime-600"
             >
-              <h3 className="text-xl font-semibold">Vuoi vederlo con i tuoi casi?</h3>
-              <span className="mt-6 text-sm font-medium">Richiedi una demo →</span>
+              <span className="font-mono text-xs">08</span>
+              <h3 className="mt-8 text-lg font-bold leading-snug">Vuoi vederlo con i tuoi casi?</h3>
+              <span className="mt-6 text-sm font-semibold">Richiedi una demo →</span>
             </Link>
           </Reveal>
         </Container>

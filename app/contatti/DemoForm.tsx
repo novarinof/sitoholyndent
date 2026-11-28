@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 const field =
-  "mt-2 w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-100";
+  "mt-2 w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] outline-none transition focus:border-ink focus:ring-4 focus:ring-lime/40";
 
 export default function DemoForm() {
   const [sent, setSent] = useState(false);

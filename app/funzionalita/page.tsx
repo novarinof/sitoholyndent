@@ -36,9 +36,9 @@ export default function FunzionalitaPage() {
             <Link
               key={f.id}
               href={`#${f.id}`}
-              className="rounded-full border border-line px-4 py-2 text-sm text-muted transition hover:border-ink/30 hover:text-ink"
+              className="rounded-full border border-line px-4 py-2 text-sm font-medium text-muted transition hover:border-ink hover:bg-lime hover:text-ink"
             >
-              {f.icon} {f.title}
+              {f.title}
             </Link>
           ))}
         </nav>
@@ -52,13 +52,13 @@ export default function FunzionalitaPage() {
               <section id={f.id} className="scroll-mt-24 rounded-[32px] bg-soft p-6 sm:p-12">
                 <div className="grid items-start gap-10 lg:grid-cols-5">
                   <div className={main ? "lg:col-span-2" : "lg:col-span-5 lg:max-w-3xl"}>
-                    <div className="text-4xl">{f.icon}</div>
+                    <p className="eyebrow">{String(features.indexOf(f) + 1).padStart(2, "0")} · Area</p>
                     <h2 className="mt-6 text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{f.title}</h2>
                     <p className="mt-4 text-lg leading-relaxed text-muted">{f.intro}</p>
                     <ul className="mt-8 space-y-3">
                       {f.bullets.map((b) => (
                         <li key={b} className="flex gap-3 leading-relaxed">
-                          <span className="mt-0.5 text-brand-600">✓</span>
+                          <span className="mt-0.5 font-bold">✓</span>
                           {b}
                         </li>
                       ))}

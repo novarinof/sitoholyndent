@@ -57,7 +57,7 @@ export default function PricingPlans() {
             <ul className="mt-8 flex-1 space-y-3">
               {p.items.map((i) => (
                 <li key={i} className="flex gap-3">
-                  <span className={p.highlight ? "text-lime" : "text-brand-600"}>✓</span>
+                  <span className={p.highlight ? "text-lime" : "text-ink"}>✓</span>
                   {i}
                 </li>
               ))}
