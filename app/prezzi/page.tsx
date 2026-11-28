@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Container from "@/components/Container";
 import PageHero from "@/components/PageHero";
 import Button from "@/components/Button";
+import Reveal from "@/components/motion/Reveal";
 
 export const metadata: Metadata = { title: "Prezzi" };
 
@@ -60,7 +61,7 @@ export default function PrezziPage() {
       />
 
       <Container className="pb-24">
-        <div className="grid gap-6 lg:grid-cols-3">
+        <Reveal className="grid gap-6 lg:grid-cols-3" stagger={0.12}>
           {plans.map((p) => (
             <div
               key={p.name}
@@ -101,7 +102,7 @@ export default function PrezziPage() {
               </Button>
             </div>
           ))}
-        </div>
+        </Reveal>
       </Container>
 
       <section className="bg-soft py-24">

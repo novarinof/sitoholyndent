@@ -14,8 +14,14 @@
   --color-mint: #2fd3b5;
 }
 
-html {
-  scroll-behavior: smooth;
+/* Stato iniziale delle animazioni d'ingresso: solo se il JS è attivo e
+   l'utente non ha chiesto di ridurre il movimento (classe .motion su <html>). */
+.motion .hero-line > span {
+  transform: translateY(110%);
+}
+.motion [data-hero-fade] {
+  opacity: 0;
+  transform: translateY(24px);
 }
 
 body {

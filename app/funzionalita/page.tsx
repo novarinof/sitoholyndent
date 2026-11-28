@@ -3,6 +3,7 @@ import Container from "@/components/Container";
 import PageHero from "@/components/PageHero";
 import Button from "@/components/Button";
 import { features } from "@/components/features";
+import Reveal from "@/components/motion/Reveal";
 
 export const metadata: Metadata = { title: "Funzionalità" };
 
@@ -17,8 +18,8 @@ export default function FunzionalitaPage() {
 
       <Container className="space-y-6 pb-24 sm:space-y-10 sm:pb-32">
         {features.map((f, i) => (
+          <Reveal key={f.id}>
           <section
-            key={f.id}
             id={f.id}
             className="grid scroll-mt-24 items-center gap-10 rounded-[32px] bg-soft p-8 sm:p-12 md:grid-cols-2"
           >
@@ -32,6 +33,7 @@ export default function FunzionalitaPage() {
               Screenshot: {f.title}
             </div>
           </section>
+          </Reveal>
         ))}
 
         <div className="pt-10 text-center">

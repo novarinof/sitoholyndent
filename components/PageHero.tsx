@@ -1,4 +1,5 @@
 import Container from "./Container";
+import HeroIntro from "./motion/HeroIntro";
 
 export default function PageHero({
   eyebrow,
@@ -12,11 +13,20 @@ export default function PageHero({
   return (
     <section className="pt-20 pb-12 sm:pt-28 sm:pb-16">
       <Container className="text-center">
-        <p className="text-sm font-medium text-brand-600">{eyebrow}</p>
-        <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">
-          {title}
-        </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">{subtitle}</p>
+        <HeroIntro>
+          <p data-hero-fade className="text-sm font-medium text-brand-600">
+            {eyebrow}
+          </p>
+          <h1
+            data-hero-fade
+            className="mx-auto mt-4 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl"
+          >
+            {title}
+          </h1>
+          <p data-hero-fade className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+            {subtitle}
+          </p>
+        </HeroIntro>
       </Container>
     </section>
   );
