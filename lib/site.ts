@@ -21,3 +21,9 @@ export const CONTACT_EMAIL = "info@holyndent.it";
 
 /** Pagina di prenotazione di Google Calendar per fissare una call. */
 export const BOOKING_URL = "https://calendar.app.google/1DZoMXpcw59vbTDM9";
+
+/** Profili social ufficiali. */
+export const SOCIALS = [
+  { name: "Facebook", href: "https://www.facebook.com/holyndent" },
+  { name: "Instagram", href: "https://www.instagram.com/holyndent/" },
+];

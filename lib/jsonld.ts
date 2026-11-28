@@ -1,4 +1,4 @@
-import { SITE_URL, SITE_NAME, SITE_CLAIM, SITE_DESCRIPTION, CONTACT_EMAIL } from "./site";
+import { SITE_URL, SITE_NAME, SITE_CLAIM, SITE_DESCRIPTION, CONTACT_EMAIL, SOCIALS } from "./site";
 import { plans } from "./pricing";
 import { faqs } from "./faqs";
 import { features } from "@/components/features";
@@ -14,6 +14,7 @@ export const organizationJsonLd = {
       logo: `${SITE_URL}/brand/logo.svg`,
       description: SITE_CLAIM,
       email: CONTACT_EMAIL,
+      sameAs: SOCIALS.map((s) => s.href),
       parentOrganization: { "@type": "Organization", name: "Holyn AI", url: "https://www.holyn.it/" },
       areaServed: { "@type": "Country", name: "Italia" },
     },

@@ -47,10 +47,6 @@ export default function ContattiPage() {
                 {CONTACT_EMAIL}
               </a>
             </div>
-            <div className="rounded-3xl border border-line p-6">
-              <div className="text-sm text-muted">Orari</div>
-              <div className="mt-1 text-lg font-medium">Lun–Ven, 9:00–18:00</div>
-            </div>
           </aside>
         </div>
       </Container>
