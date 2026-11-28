@@ -4,7 +4,7 @@
 
 Holyndent si rivolge a studi dentistici da 1 a 10 operatori in Italia (piano Clinic per più poltrone o più sedi). Funziona nel browser, senza installazioni, con dati in UE e backup. Il passaggio dal gestionale attuale (import dei dati, formazione, avvio) è incluso nell'attivazione.
 
-L'AI di Holyndent lavora sulla parte amministrativa dello studio (fatture dei fornitori, testi delle campagne, riassunto del mese e risposte sui numeri, usando solo dati calcolati dal gestionale). Non entra nelle decisioni cliniche, che restano al dentista. Consensi e moduli si inviano al paziente e si firmano con OTP; le spese sanitarie si inviano direttamente al Sistema TS.
+L'AI di Holyndent prepara il riassunto della visita, che il dentista rilegge e conferma, e lavora sulla parte amministrativa (fatture dei fornitori, testi delle campagne, riassunto del mese e risposte sui numeri, usando solo dati calcolati dal gestionale). Non entra nelle decisioni cliniche, che restano al dentista. Consensi e moduli si inviano al paziente e si firmano con OTP; le spese sanitarie si inviano direttamente al Sistema TS.
 
 ## Pagine
 

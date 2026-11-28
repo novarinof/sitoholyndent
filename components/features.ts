@@ -38,6 +38,7 @@ export const features: Feature[] = [
       "Allergie, ASA, farmaci, rischio cariogeno e parodontale sempre in vista",
       "Piani di trattamento, diario clinico, impianti, imaging e laboratorio nella scheda",
       "Anamnesi inviata al paziente con un link o compilata in studio",
+      "Riassunto della visita preparato dall'AI, che il dentista rilegge e conferma",
       "Consensi e moduli inviati al paziente e firmati con OTP, senza carta",
       "Note cliniche protette: ogni modifica resta nello storico",
     ],

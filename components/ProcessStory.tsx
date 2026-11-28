@@ -25,6 +25,11 @@ const steps = [
     text: "Prepari il preventivo per dente, il paziente firma in studio e le rate finiscono nello scadenzario. Sai sempre chi deve ancora pagare.",
   },
   {
+    label: "Visita",
+    title: "Tu visiti. L'AI riassume. Tu confermi.",
+    text: "Mentre parli con il paziente, Holyndent prende appunti e prepara il riassunto della visita. Tu lo rileggi e lo confermi con un clic.",
+  },
+  {
     label: "Burocrazia",
     title: "Meno carte. Più tempo per i pazienti.",
     text: "Consensi firmati dal paziente con un codice sul telefono, fatture dei fornitori lette e registrate dall'AI, spese sanitarie inviate al Sistema TS. La parte noiosa la sbriga Holyndent.",
@@ -261,6 +266,97 @@ function ScenePreventivo() {
   );
 }
 
+function SceneVisit() {
+  const bars = Array.from({ length: 22 }, (_, i) => 30 + ((i * 37) % 70));
+  const draft = [
+    "Il paziente racconta un fastidio al freddo da circa una settimana.",
+    "Spiegati i passaggi della seduta e i tempi.",
+    "Da fissare: prossimo controllo tra 6 mesi.",
+  ];
+  return (
+    <div className="relative h-full w-full">
+      <AppWindow
+        active="Pazienti"
+        sub={["Lista pazienti", "Percorso pazienti", "Scadenzario"]}
+        className="relative sm:absolute sm:inset-0 sm:bottom-12 sm:left-10"
+      >
+        <div className="flex items-center gap-2.5 rounded-lg border border-black/10 bg-white p-2.5">
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-[#eef0ff] text-[10px] font-bold text-[#4e40d3]">MR</span>
+          <div className="leading-tight">
+            <div className="text-[12px] font-bold">MARCO ROSSI</div>
+            <div className="text-[9px] text-black/45">Nato il 04/06/1978</div>
+          </div>
+          <div className="ml-auto hidden gap-3 text-center sm:flex">
+            {[
+              ["12", "Appuntamenti"],
+              ["8", "Trattamenti"],
+            ].map(([n, l]) => (
+              <div key={l}>
+                <div className="text-[12px] font-bold">{n}</div>
+                <div className="text-[8px] text-black/45">{l}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="mt-2 grid grid-cols-3 gap-1 rounded-lg border border-black/10 bg-white p-1 text-center text-[9px]">
+          <span className="py-1 text-black/50">Anagrafica</span>
+          <span className={`rounded-md ${INDIGO} py-1 font-semibold text-white`}>Visite</span>
+          <span className="py-1 text-black/50">Preventivi</span>
+        </div>
+        <div data-a="draft" className="mt-2 rounded-lg border border-black/10 bg-white p-3 text-[10px]">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-bold">Riassunto visita · oggi</span>
+            <span data-a="ai" className="rounded-full bg-[#eef0ff] px-1.5 py-0.5 text-[9px] font-semibold text-[#4e40d3]">
+              ✦ Riassunto AI
+            </span>
+          </div>
+          <ul className="mt-2 space-y-1.5 leading-snug">
+            {draft.map((d) => (
+              <li key={d} data-a="line" className="flex gap-1.5">
+                <span className="mt-[5px] h-1 w-1 shrink-0 rounded-full bg-[#4e40d3]" />
+                {d}
+              </li>
+            ))}
+          </ul>
+          <div className="relative mt-3 grid text-center text-[10px] font-semibold">
+            <span data-a="pending" className="col-start-1 row-start-1 rounded-md border border-[#4e40d3]/40 py-1.5 text-[#4e40d3] opacity-0">
+              Rileggi e conferma
+            </span>
+            <span data-a="ok" className="col-start-1 row-start-1 rounded-md bg-[#16a34a] py-1.5 text-white">
+              ✓ Confermato dal dentista
+            </span>
+          </div>
+        </div>
+      </AppWindow>
+
+      {/* Appunti della visita */}
+      <div
+        data-a="rec"
+        className="relative mr-auto mt-4 w-[88%] rounded-xl bg-[#121828] p-3 font-[ui-sans-serif,system-ui,sans-serif] text-white shadow-2xl shadow-black/30 sm:absolute sm:bottom-0 sm:left-0 sm:mt-0 sm:w-[48%]"
+      >
+        <div className="flex items-center gap-2 text-[10px] font-semibold">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-red-500 motion-reduce:animate-none" />
+          Appunti della visita
+          <span className="ml-auto font-mono text-white/50">02:14</span>
+        </div>
+        <div className="mt-2 flex h-7 items-center gap-[3px]">
+          {bars.map((h, i) => (
+            <span
+              key={i}
+              data-a="bar"
+              className="wave-bar w-full rounded-full bg-[#dddc00]"
+              style={{ height: `${h}%`, animationDelay: `${(i % 7) * 0.12}s` }}
+            />
+          ))}
+        </div>
+        <p data-a="raw" className="mt-2 text-[10px] italic leading-snug text-white/60">
+          &ldquo;…mi dà fastidio soprattutto quando bevo qualcosa di freddo, da una settimana circa…&rdquo;
+        </p>
+      </div>
+    </div>
+  );
+}
+
 function SceneAdmin() {
   const tasks = [
     {
@@ -346,7 +442,7 @@ function SceneAdmin() {
   );
 }
 
-const scenes = [SceneAgenda, ScenePreventivo, SceneAdmin];
+const scenes = [SceneAgenda, ScenePreventivo, SceneVisit, SceneAdmin];
 
 /** Mostra subito lo stato "prima" (a) e nasconde lo stato "dopo" (b). Il DOM parte dallo stato finale. */
 function before(tl: gsap.core.Timeline, a: Element[], b: Element[]) {
@@ -386,6 +482,16 @@ function build(tl: gsap.core.Timeline, scene: Element, i: number) {
     swap(tl, q('[data-a="pending"]'), q('[data-a="ok"]'));
     tl.from(q('[data-a="pay"]'), pop, "+=0.1").from(q('[data-a="payrow"]'), { opacity: 0, y: 8, stagger: 0.1, duration: 0.3 }, "-=0.2");
     swap(tl, q('[data-a="paid-pending"]'), q('[data-a="paid-ok"]'), "+=0.2");
+  } else if (i === 2) {
+    before(tl, q('[data-a="pending"]'), q('[data-a="ok"]'));
+    tl.from(q('[data-a="card"]'), pop)
+      .from(q('[data-a="rec"]'), { ...pop, y: 60 }, "-=0.2")
+      .from(q('[data-a="bar"]'), { scaleY: 0.1, stagger: 0.015, duration: 0.3 }, "-=0.3")
+      .from(q('[data-a="raw"]'), { opacity: 0, duration: 0.4 })
+      .from(q('[data-a="draft"]'), { opacity: 0, y: 16, duration: 0.4 }, "+=0.1")
+      .from(q('[data-a="ai"]'), { scale: 0, duration: 0.3, ease: "back.out(3)" }, "-=0.1")
+      .from(q('[data-a="line"]'), { opacity: 0, y: 6, stagger: 0.15, duration: 0.3 });
+    swap(tl, q('[data-a="pending"]'), q('[data-a="ok"]'), "+=0.2");
   } else {
     const keys = ["c", "f", "t"];
     keys.forEach((k) => before(tl, q(`[data-a="p-${k}"]`), q(`[data-a="o-${k}"]`)));
@@ -417,7 +523,7 @@ export default function ProcessStory() {
           scrollTrigger: {
             trigger: el,
             start: "center center+=32",
-            end: "+=2600",
+            end: "+=3500",
             pin: true,
             scrub: 0.6,
           },
