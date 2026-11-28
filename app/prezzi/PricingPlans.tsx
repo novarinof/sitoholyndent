@@ -85,7 +85,7 @@ export default function PricingPlans() {
             </div>
             <p className={`mt-2 ${p.highlight ? "text-white/70" : "text-muted"}`}>{p.who}</p>
             <div className="mt-8 flex items-baseline gap-1">
-              <span className="text-5xl font-semibold tracking-tight tabular-nums">
+              <span className="text-5xl font-bold tracking-[-0.03em] tabular-nums">
                 {annual ? p.annual : p.monthly} €
               </span>
               <span className={p.highlight ? "text-white/60" : "text-muted"}>/mese</span>

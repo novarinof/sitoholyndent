@@ -19,7 +19,7 @@ export default function PageHero({
           </p>
           <h1
             data-hero-fade
-            className="mx-auto mt-4 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl"
+            className="mx-auto mt-4 max-w-3xl text-4xl font-bold tracking-[-0.03em] sm:text-6xl"
           >
             {title}
           </h1>

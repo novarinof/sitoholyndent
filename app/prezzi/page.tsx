@@ -56,7 +56,7 @@ export default function PrezziPage() {
           <div className="grid items-center gap-8 rounded-[32px] bg-lime p-8 text-ink sm:p-12 lg:grid-cols-3">
             <div className="lg:col-span-2">
               <p className="text-sm font-semibold uppercase tracking-wider text-ink/60">Founding member</p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
                 Per i primi 30 studi: attivazione a metà prezzo e canone −30% per 24 mesi.
               </h2>
               <p className="mt-4 text-lg text-ink/75">
@@ -76,7 +76,7 @@ export default function PrezziPage() {
       {/* Come funziona */}
       <section className="pb-24">
         <Container>
-          <h2 className="text-center text-3xl font-semibold tracking-tight sm:text-4xl">Come si parte</h2>
+          <h2 className="text-center text-3xl font-bold tracking-[-0.03em] sm:text-4xl">Come si parte</h2>
           <Reveal className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" stagger={0.1}>
             {steps.map((s, i) => (
               <div key={s.t} className="rounded-3xl border border-line p-6">
@@ -94,7 +94,7 @@ export default function PrezziPage() {
 
       <section className="bg-soft py-24">
         <Container className="max-w-3xl">
-          <h2 className="text-center text-3xl font-semibold tracking-tight sm:text-4xl">Domande frequenti</h2>
+          <h2 className="text-center text-3xl font-bold tracking-[-0.03em] sm:text-4xl">Domande frequenti</h2>
           <div className="mt-12 divide-y divide-line rounded-3xl bg-white">
             {faqs.map((f) => (
               <details key={f.q} className="group p-6">

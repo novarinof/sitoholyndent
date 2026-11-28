@@ -32,7 +32,7 @@ export default function Home() {
           <p data-hero-fade className="text-sm font-medium text-brand-600">
             Il gestionale cloud per studi dentistici nato con l'AI
           </p>
-          <h1 className="mx-auto mt-5 max-w-4xl text-5xl font-semibold leading-[1.05] tracking-tight sm:text-7xl lg:text-8xl">
+          <h1 className="mx-auto mt-5 max-w-4xl text-5xl font-bold leading-[1.05] tracking-[-0.035em] sm:text-7xl lg:text-[5.5rem]">
             <span className="hero-line block overflow-hidden pb-[0.08em]">
               <span className="block">Il tuo studio.</span>
             </span>
@@ -86,7 +86,7 @@ export default function Home() {
         <Container>
           <Reveal className="mx-auto max-w-3xl text-center">
             <p className="text-sm font-medium text-brand-600">Cartella clinica</p>
-            <h2 className="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl">
+            <h2 className="mt-4 text-4xl font-bold tracking-[-0.03em] sm:text-6xl">
               Ogni dente.
               <br />
               <span className="text-muted">Tutta la sua storia.</span>
@@ -112,7 +112,7 @@ export default function Home() {
               Conferme automatiche
               <span className="rounded-full bg-lime px-2.5 py-0.5 text-xs font-semibold text-ink">In arrivo</span>
             </p>
-            <h2 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
+            <h2 className="mt-4 text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
               Gli appuntamenti si confermano da soli.
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-muted">
@@ -155,7 +155,7 @@ export default function Home() {
             <ScrollRevealText
               as="h2"
               text="Chiedi ai tuoi numeri. L'AI ti risponde."
-              className="mx-auto mt-4 max-w-4xl text-4xl font-semibold leading-tight tracking-tight sm:text-6xl"
+              className="mx-auto mt-4 max-w-4xl text-4xl font-bold leading-tight tracking-[-0.03em] sm:text-6xl"
             />
             <p className="mx-auto mt-8 max-w-2xl text-lg text-white/70">
               Scrive il riassunto del mese e risponde alle tue domande usando solo dati calcolati dal
@@ -188,7 +188,7 @@ export default function Home() {
       <section className="py-24 sm:py-32">
         <Container>
           <Reveal className="max-w-2xl">
-            <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">
+            <h2 className="text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
               Sai sempre chi deve pagare.
               <br />
               <span className="text-muted">E quali preventivi chiudere.</span>
@@ -221,7 +221,7 @@ export default function Home() {
       <section className="bg-soft py-24 sm:py-32">
         <Container>
           <Reveal className="max-w-2xl">
-            <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">
+            <h2 className="text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
               Tutto ciò che serve.
               <br />
               <span className="text-muted">Niente di superfluo.</span>
@@ -258,7 +258,7 @@ export default function Home() {
         <Container>
           <Reveal>
             <div className="rounded-[32px] bg-lime px-8 py-16 text-center text-ink sm:px-16 sm:py-24">
-              <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">
+              <h2 className="text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
                 Pronto a semplificare il tuo studio?
               </h2>
               <p className="mx-auto mt-5 max-w-xl text-lg text-ink/75">

@@ -43,7 +43,7 @@ export default function FunzionalitaPage() {
                 <div className="grid items-start gap-10 lg:grid-cols-5">
                   <div className={main ? "lg:col-span-2" : "lg:col-span-5 lg:max-w-3xl"}>
                     <div className="text-4xl">{f.icon}</div>
-                    <h2 className="mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">{f.title}</h2>
+                    <h2 className="mt-6 text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{f.title}</h2>
                     <p className="mt-4 text-lg leading-relaxed text-muted">{f.intro}</p>
                     <ul className="mt-8 space-y-3">
                       {f.bullets.map((b) => (
