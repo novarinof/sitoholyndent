@@ -10,6 +10,13 @@ import { features } from "@/components/features";
 import Reveal from "@/components/motion/Reveal";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumb } from "@/lib/jsonld";
+import CampaignFocus from "@/components/CampaignFocus";
+import ManagementFocus from "@/components/ManagementFocus";
+
+const focus: Record<string, { t: string; C: () => React.ReactElement }> = {
+  comunicazione: { t: "Una campagna di richiamo, dall'inizio alla fine", C: CampaignFocus },
+  analisi: { t: "Il mese dello studio, in un colpo d'occhio", C: ManagementFocus },
+};
 
 export const metadata: Metadata = {
   title: "Funzionalità del gestionale per studi dentistici",
@@ -89,6 +96,18 @@ export default function FunzionalitaPage() {
                     </div>
                   )}
                 </div>
+                {focus[f.id] && (
+                  <div className="mt-12 border-t border-line pt-10">
+                    <p className="eyebrow">In azione</p>
+                    <h3 className="mt-4 text-2xl font-bold tracking-[-0.02em]">{focus[f.id].t}</h3>
+                    <div className="mt-8 rounded-[28px] bg-[radial-gradient(80%_80%_at_70%_20%,#f4f4d6,#eceef3)] p-4 sm:p-8">
+                      {(() => {
+                        const C = focus[f.id].C;
+                        return <C />;
+                      })()}
+                    </div>
+                  </div>
+                )}
               </section>
             </Reveal>
           );

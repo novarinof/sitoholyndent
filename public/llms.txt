@@ -9,10 +9,10 @@ L'AI di Holyndent prepara bozze (trascrizione della visita, piani di trattamento
 ## Pagine
 
 - [Home](https://sitoholyndent.vercel.app/): panoramica del prodotto
-- [Funzionalità](https://sitoholyndent.vercel.app/funzionalita): agenda, pazienti e cartella clinica, preventivi e incassi, comunicazione, magazzino e laboratorio, analisi e AI, impostazioni e privacy
+- [Funzionalità](https://sitoholyndent.vercel.app/funzionalita): agenda, pazienti e cartella clinica, preventivi e incassi, comunicazione (campagne a tutti, ai pazienti da richiamare o in base ai dati), magazzino e laboratorio, controllo di gestione e AI sui numeri, impostazioni e privacy
 - [Prezzi](https://sitoholyndent.vercel.app/prezzi): piani, attivazione, offerta Founding member, domande frequenti
 - [Cambia gestionale](https://sitoholyndent.vercel.app/cambia-gestionale): come si passa a Holyndent dal gestionale attuale (migrazione inclusa, prova 30 giorni, avvio in 2-3 settimane)
-- [Chi siamo](https://sitoholyndent.vercel.app/chi-siamo): Holyndent è costruito insieme ai dentisti, prendendo il meglio dei gestionali esistenti e i loro feedback
+- [Chi siamo](https://sitoholyndent.vercel.app/chi-siamo): Holyndent è costruito insieme ai dentisti, prendendo il meglio dei gestionali esistenti e i loro feedback. Holyndent è un prodotto di Holyn AI, che progetta e gestisce sistemi di intelligenza artificiale per le aziende italiane.
 - [Richiedi una demo](https://sitoholyndent.vercel.app/contatti) (email: info@holyndent.it, oppure prenota una call: https://calendar.app.google/1DZoMXpcw59vbTDM9)
 
 ## Prezzi (IVA esclusa)

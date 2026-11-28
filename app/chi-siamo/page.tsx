@@ -51,15 +51,15 @@ export default function ChiSiamoPage() {
       {/* Card scura iniziale */}
       <section className="pt-10 pb-20 sm:pt-16 sm:pb-28">
         <Container>
-          <HeroIntro className="relative overflow-hidden rounded-[32px] bg-ink px-7 py-12 text-white sm:px-14 sm:py-16">
-            <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-lime/10 blur-3xl" />
+          <HeroIntro className="relative overflow-hidden rounded-[32px] border border-line bg-soft px-7 py-12 text-ink sm:px-14 sm:py-16">
+            <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-lime/30 blur-3xl" />
             <div className="relative grid gap-12 lg:grid-cols-5 lg:gap-16">
               <div className="lg:col-span-3">
                 <div data-hero-fade className="flex flex-wrap items-center gap-3">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/brand/mark.svg" alt="" width={28} height={32} className="h-8 w-auto" />
                   <span className="text-lg font-bold">Holyndent</span>
-                  <span className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/70">
+                  <span className="rounded-full border border-ink/15 bg-white px-3 py-1 text-xs text-muted">
                     Il gestionale nato negli studi
                   </span>
                 </div>
@@ -69,11 +69,11 @@ export default function ChiSiamoPage() {
                   </span>
                   <span className="hero-line block overflow-hidden pb-[0.08em]">
                     <span className="block">
-                      <span className="text-lime">accanto ai dentisti.</span>
+                      <span className="marker">accanto ai dentisti.</span>
                     </span>
                   </span>
                 </h1>
-                <p data-hero-fade className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
+                <p data-hero-fade className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
                   Non l&apos;abbiamo progettato in un ufficio. Abbiamo lavorato insieme a tanti dentisti,
                   abbiamo preso il meglio dei gestionali che già conoscevano e abbiamo raccolto
                   tantissimi feedback. Holyndent è il risultato: un gestionale che lavora come lavora
@@ -84,18 +84,70 @@ export default function ChiSiamoPage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-2 lg:border-l lg:border-white/10 lg:pl-12">
-                <div className="divide-y divide-white/10">
+              <div className="lg:col-span-2 lg:border-l lg:border-line lg:pl-12">
+                <div className="divide-y divide-line">
                   {highlights.map((h) => (
                     <div key={h.big} data-hero-fade className="py-6 first:pt-0 last:pb-0">
-                      <div className="text-3xl font-bold tracking-[-0.03em] text-lime sm:text-4xl">{h.big}</div>
-                      <p className="mt-2 text-white/60">{h.small}</p>
+                      <div className="text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{h.big}</div>
+                      <p className="mt-2 text-muted">{h.small}</p>
                     </div>
                   ))}
                 </div>
               </div>
             </div>
           </HeroIntro>
+        </Container>
+      </section>
+
+
+      {/* Holyn AI */}
+      <section className="pb-24 sm:pb-32">
+        <Container>
+          <Reveal className="relative overflow-hidden rounded-[32px] bg-ink px-7 py-12 text-white sm:px-14 sm:py-16">
+            <div className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-lime/10 blur-3xl" />
+            <div className="relative grid gap-12 lg:grid-cols-5 lg:gap-16">
+              <div className="lg:col-span-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/brand/holyn-mark.svg" alt="" width={25} height={28} className="h-7 w-auto" />
+                  <span className="text-lg font-bold">Holyn AI</span>
+                  <span className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/70">
+                    L&apos;azienda dietro Holyndent
+                  </span>
+                </div>
+                <h2 className="mt-8 text-4xl font-bold leading-[1.08] tracking-[-0.03em] sm:text-5xl">
+                  Holyndent nasce dalla <span className="text-lime">macchina operativa AI</span> di Holyn.
+                </h2>
+                <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
+                  Holyn AI progetta e gestisce sistemi di intelligenza artificiale per le aziende italiane:
+                  workshop, automazioni e software su misura che producono risultati ogni giorno. Holyndent è
+                  il prodotto dedicato agli studi dentistici, costruito e seguito dallo stesso team.
+                </p>
+                <a
+                  href="https://www.holyn.it/"
+                  target="_blank"
+                  rel="noopener"
+                  className="mt-10 inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3.5 font-semibold text-ink transition hover:bg-lime-600"
+                >
+                  Scopri Holyn AI →
+                </a>
+              </div>
+              <div className="lg:col-span-2 lg:border-l lg:border-white/10 lg:pl-12">
+                <div className="divide-y divide-white/10">
+                  {[
+                    { t: "50+", d: "progetti AI completati" },
+                    { t: "200h", d: "risparmio medio al mese per cliente" },
+                    { t: "5+", d: "anni di esperienza nell'AI" },
+                  ].map((h) => (
+                    <div key={h.t} className="py-6 first:pt-0 last:pb-0">
+                      <div className="text-4xl font-bold tracking-[-0.03em] text-lime sm:text-5xl">{h.t}</div>
+                      <p className="mt-2 text-white/60">{h.d}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Reveal>
         </Container>
       </section>
 
