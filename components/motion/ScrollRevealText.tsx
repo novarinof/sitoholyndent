@@ -46,8 +46,8 @@ export default function ScrollRevealText({
   return (
     <Tag ref={ref as never} className={className}>
       {text.split(" ").map((w, i) => (
-        <span key={i} className="srw inline-block">
-          {w}&nbsp;
+        <span key={i}>
+          <span className="srw inline-block">{w}</span>{" "}
         </span>
       ))}
     </Tag>

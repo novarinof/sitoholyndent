@@ -6,12 +6,12 @@
   --color-muted: #5b6270;
   --color-line: #e7e9ee;
   --color-soft: #f5f6f8;
-  --color-brand-50: #eef7ff;
-  --color-brand-100: #d9edff;
-  --color-brand-500: #2a7fff;
-  --color-brand-600: #1667e6;
-  --color-brand-700: #1052b8;
-  --color-mint: #2fd3b5;
+  --color-brand-50: #f1f0fd;
+  --color-brand-100: #e2dffb;
+  --color-brand-500: #6557e8;
+  --color-brand-600: #4e40d3;
+  --color-brand-700: #3f32b3;
+  --color-mint: #22b8cf;
 }
 
 /* Stato iniziale delle animazioni d'ingresso: solo se il JS è attivo e

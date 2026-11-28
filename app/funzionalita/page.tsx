@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Container from "@/components/Container";
 import PageHero from "@/components/PageHero";
 import Button from "@/components/Button";
+import LaptopFrame from "@/components/LaptopFrame";
+import WindowFrame from "@/components/WindowFrame";
 import { features } from "@/components/features";
 import Reveal from "@/components/motion/Reveal";
 
@@ -13,28 +16,61 @@ export default function FunzionalitaPage() {
       <PageHero
         eyebrow="Funzionalità"
         title="Ogni strumento dello studio, in un'unica app."
-        subtitle="Dalla prima telefonata del paziente alla fattura: Holyndent accompagna ogni momento della giornata."
+        subtitle="Dalla prima visita al pacchetto per il commercialista: sette aree che lavorano insieme, con l'AI dove serve davvero."
       />
 
+      {/* Indice delle aree */}
+      <Container className="pb-12">
+        <nav className="flex flex-wrap justify-center gap-2">
+          {features.map((f) => (
+            <Link
+              key={f.id}
+              href={`#${f.id}`}
+              className="rounded-full border border-line px-4 py-2 text-sm text-muted transition hover:border-ink/30 hover:text-ink"
+            >
+              {f.icon} {f.title}
+            </Link>
+          ))}
+        </nav>
+      </Container>
+
       <Container className="space-y-6 pb-24 sm:space-y-10 sm:pb-32">
-        {features.map((f, i) => (
-          <Reveal key={f.id}>
-          <section
-            id={f.id}
-            className="grid scroll-mt-24 items-center gap-10 rounded-[32px] bg-soft p-8 sm:p-12 md:grid-cols-2"
-          >
-            <div className={i % 2 === 1 ? "md:order-2" : ""}>
-              <div className="text-4xl">{f.icon}</div>
-              <h2 className="mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">{f.title}</h2>
-              <p className="mt-4 text-lg leading-relaxed text-muted">{f.long}</p>
-            </div>
-            {/* Segnaposto per lo screenshot reale della funzionalità */}
-            <div className="grid aspect-[4/3] place-items-center rounded-2xl border border-dashed border-brand-500/30 bg-white text-sm text-muted">
-              Screenshot: {f.title}
-            </div>
-          </section>
-          </Reveal>
-        ))}
+        {features.map((f, i) => {
+          const [main, ...extra] = f.screens;
+          return (
+            <Reveal key={f.id}>
+              <section id={f.id} className="scroll-mt-24 rounded-[32px] bg-soft p-6 sm:p-12">
+                <div className="grid items-start gap-10 lg:grid-cols-5">
+                  <div className={main ? "lg:col-span-2" : "lg:col-span-5 lg:max-w-3xl"}>
+                    <div className="text-4xl">{f.icon}</div>
+                    <h2 className="mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">{f.title}</h2>
+                    <p className="mt-4 text-lg leading-relaxed text-muted">{f.intro}</p>
+                    <ul className="mt-8 space-y-3">
+                      {f.bullets.map((b) => (
+                        <li key={b} className="flex gap-3 leading-relaxed">
+                          <span className="mt-0.5 text-brand-600">✓</span>
+                          {b}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  {main && (
+                    <div className={`lg:col-span-3 ${i % 2 === 1 ? "lg:order-first" : ""}`}>
+                      <LaptopFrame src={main.src} alt={main.alt} />
+                      {extra.length > 0 && (
+                        <div className={`mt-8 grid gap-5 ${extra.length > 1 ? "sm:grid-cols-2" : ""}`}>
+                          {extra.map((s) => (
+                            <WindowFrame key={s.src} src={s.src} alt={s.alt} />
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </section>
+            </Reveal>
+          );
+        })}
 
         <div className="pt-10 text-center">
           <Button href="/contatti">Vedi Holyndent dal vivo</Button>

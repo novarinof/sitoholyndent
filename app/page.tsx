@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Container from "@/components/Container";
 import Button from "@/components/Button";
-import AppMockup from "@/components/AppMockup";
+import LaptopFrame from "@/components/LaptopFrame";
+import WindowFrame from "@/components/WindowFrame";
 import { features } from "@/components/features";
 import HeroIntro from "@/components/motion/HeroIntro";
 import ScrollTilt from "@/components/motion/ScrollTilt";
@@ -9,10 +10,22 @@ import Reveal from "@/components/motion/Reveal";
 import ScrollRevealText from "@/components/motion/ScrollRevealText";
 import CountUp from "@/components/motion/CountUp";
 
+const facts = [
+  { to: 7, suffix: " aree", t: "dello studio in un'unica app, dall'agenda al commercialista" },
+  { to: 3, suffix: " passaggi", t: "di conferma automatica via WhatsApp per ogni appuntamento" },
+  { to: 1, suffix: " clic", t: "per incassare dallo scadenzario chi deve ancora pagare" },
+];
+
+const aiQuestions = [
+  "Quanto abbiamo speso di laboratorio quest'anno?",
+  "Com'è andato il mese rispetto a ottobre?",
+  "Quanti preventivi aspettano una risposta?",
+];
+
 export default function Home() {
   return (
     <>
-      {/* HERO: grande titolo stile Apple */}
+      {/* HERO */}
       <section className="relative overflow-hidden pt-20 sm:pt-32">
         <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[640px] bg-[radial-gradient(60%_60%_at_50%_0%,var(--color-brand-50),transparent)]" />
         <HeroIntro className="mx-auto w-full max-w-6xl px-5 text-center sm:px-8">
@@ -28,8 +41,8 @@ export default function Home() {
             </span>
           </h1>
           <p data-hero-fade className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">
-            Agenda, pazienti, preventivi e fatture in un unico posto. Holyndent ti fa risparmiare
-            ore ogni settimana, così puoi dedicarti a ciò che conta davvero.
+            Agenda, cartella clinica, preventivi, incassi e conferme via WhatsApp in un unico posto.
+            Con un'AI che ti dice com'è andato il mese.
           </p>
           <div data-hero-fade className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button href="/contatti">Richiedi una demo gratuita</Button>
@@ -41,24 +54,23 @@ export default function Home() {
 
         <Container className="mt-16 sm:mt-24">
           <ScrollTilt>
-            <AppMockup />
+            <LaptopFrame
+              src="/screens/01-home-dashboard.jpg"
+              alt="La home di Holyndent: appuntamenti di oggi, incassi del mese, pazienti e cose da fare"
+              priority
+            />
           </ScrollTilt>
         </Container>
       </section>
 
-      {/* NUMERI */}
+      {/* NUMERI DEL PRODOTTO */}
       <section className="py-24 sm:py-32">
         <Container>
           <Reveal className="grid gap-10 text-center sm:grid-cols-3" stagger={0.15}>
-            {[
-              { to: 30, prefix: "-", suffix: "%", t: "appuntamenti saltati grazie ai promemoria automatici" },
-              { to: 5, prefix: "", suffix: " ore", t: "risparmiate ogni settimana in segreteria" },
-              { to: 1, prefix: "", suffix: " posto", t: "per tutti i dati dello studio, sempre accessibili" },
-            ].map((s) => (
+            {facts.map((s) => (
               <div key={s.t}>
                 <CountUp
                   to={s.to}
-                  prefix={s.prefix}
                   suffix={s.suffix}
                   className="block text-5xl font-semibold tabular-nums tracking-tight sm:text-6xl"
                 />
@@ -66,13 +78,141 @@ export default function Home() {
               </div>
             ))}
           </Reveal>
-          <p className="mt-8 text-center text-xs text-muted/70">
-            * Valori indicativi, da sostituire con dati reali.
-          </p>
         </Container>
       </section>
 
-      {/* FUNZIONALITÀ IN BREVE */}
+      {/* ODONTOGRAMMA */}
+      <section className="bg-soft py-24 sm:py-32">
+        <Container>
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <p className="text-sm font-medium text-brand-600">Cartella clinica</p>
+            <h2 className="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl">
+              Ogni dente.
+              <br />
+              <span className="text-muted">Tutta la sua storia.</span>
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-muted">
+              L'odontogramma interattivo mostra in un colpo d'occhio cosa è stato eseguito, cosa è
+              preventivato e dove ci sono impianti. Dentatura permanente, mista, decidua e superfici.
+            </p>
+          </Reveal>
+          <div className="mt-14 sm:mt-20">
+            <ScrollTilt>
+              <LaptopFrame src="/screens/05-odontogramma.jpg" alt="Odontogramma interattivo del paziente" />
+            </ScrollTilt>
+          </div>
+        </Container>
+      </section>
+
+      {/* WHATSAPP */}
+      <section className="py-24 sm:py-32">
+        <Container className="grid items-center gap-14 lg:grid-cols-2">
+          <Reveal>
+            <p className="text-sm font-medium text-brand-600">Conferme automatiche</p>
+            <h2 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
+              Gli appuntamenti si confermano da soli.
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-muted">
+              Holyndent scrive ai pazienti su WhatsApp al posto tuo. Il paziente conferma con un
+              tocco, oppure chiede di spostare. Meno buchi in agenda, meno telefonate in segreteria.
+            </p>
+            <ol className="mt-8 space-y-4">
+              {[
+                ["3 giorni prima", "Promemoria dell'appuntamento"],
+                ["Il giorno prima", "Sollecito a chi non ha ancora confermato"],
+                ["Senza risposta", "L'appuntamento si libera per un altro paziente"],
+              ].map(([when, what], i) => (
+                <li key={when} className="flex gap-4">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#25d366]/15 text-sm font-semibold text-[#128c4b]">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <div className="font-medium">{when}</div>
+                    <div className="text-muted">{what}</div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+          <Reveal>
+            <WindowFrame
+              src="/screens/08-promemoria-automatici.jpg"
+              alt="Flusso automatico di conferma appuntamento via WhatsApp"
+            />
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* AI */}
+      <section className="overflow-hidden bg-ink py-28 text-white sm:py-40">
+        <Container>
+          <div className="text-center">
+            <p className="text-sm font-medium text-mint">Intelligenza artificiale</p>
+            <ScrollRevealText
+              as="h2"
+              text="Chiedi ai tuoi numeri. L'AI ti risponde."
+              className="mx-auto mt-4 max-w-4xl text-4xl font-semibold leading-tight tracking-tight sm:text-6xl"
+            />
+            <p className="mx-auto mt-8 max-w-2xl text-lg text-white/70">
+              Scrive il riassunto del mese, prepara le campagne di richiamo e risponde alle tue
+              domande. Usa solo dati calcolati dal gestionale: non inventa cifre.
+            </p>
+          </div>
+          <Reveal className="mt-12 flex flex-wrap justify-center gap-3" stagger={0.12}>
+            {aiQuestions.map((q) => (
+              <span
+                key={q}
+                className="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm text-white/85"
+              >
+                “{q}”
+              </span>
+            ))}
+          </Reveal>
+          <div className="mt-16 sm:mt-20">
+            <ScrollTilt>
+              <LaptopFrame
+                src="/screens/11-analisi-mese-ai.jpg"
+                alt="Il mese dello studio con riassunto dell'AI e domande sui numeri"
+              />
+            </ScrollTilt>
+          </div>
+        </Container>
+      </section>
+
+      {/* INCASSI E CONVERSIONI */}
+      <section className="py-24 sm:py-32">
+        <Container>
+          <Reveal className="max-w-2xl">
+            <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">
+              Sai sempre chi deve pagare.
+              <br />
+              <span className="text-muted">E quali preventivi chiudere.</span>
+            </h2>
+          </Reveal>
+          <Reveal className="mt-14 grid gap-6 lg:grid-cols-2" stagger={0.15}>
+            {[
+              {
+                t: "Scadenzario incassi",
+                d: "Chi deve ancora pagare, da quanti giorni e quanto. Incassi con un clic.",
+                src: "/screens/07-scadenzario-incassi.jpg",
+              },
+              {
+                t: "Conversione dei preventivi",
+                d: "Da prima visita a preventivo accettato, dentista per dentista.",
+                src: "/screens/14-conversioni-preventivi.jpg",
+              },
+            ].map((c) => (
+              <div key={c.t} className="rounded-[28px] bg-soft p-6 sm:p-8">
+                <h3 className="text-2xl font-semibold">{c.t}</h3>
+                <p className="mt-2 text-muted">{c.d}</p>
+                <WindowFrame src={c.src} alt={c.t} className="mt-8" />
+              </div>
+            ))}
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* TUTTE LE AREE */}
       <section className="bg-soft py-24 sm:py-32">
         <Container>
           <Reveal className="max-w-2xl">
@@ -97,22 +237,14 @@ export default function Home() {
                 </span>
               </Link>
             ))}
+            <Link
+              href="/contatti"
+              className="flex flex-col justify-between rounded-3xl bg-brand-600 p-8 text-white transition hover:-translate-y-1 hover:bg-brand-700"
+            >
+              <h3 className="text-xl font-semibold">Vuoi vederlo con i tuoi casi?</h3>
+              <span className="mt-6 text-sm font-medium">Richiedi una demo →</span>
+            </Link>
           </Reveal>
-        </Container>
-      </section>
-
-      {/* SEZIONE D'IMPATTO SCURA */}
-      <section className="bg-ink py-28 text-white sm:py-40">
-        <Container className="text-center">
-          <ScrollRevealText
-            as="h2"
-            text="Progettato insieme ai dentisti. Per lavorare come lavori tu."
-            className="mx-auto max-w-4xl text-4xl font-semibold leading-tight tracking-tight sm:text-6xl"
-          />
-          <p className="mx-auto mt-8 max-w-2xl text-lg text-white/70">
-            Interfaccia pulita, nessun corso necessario. In pochi giorni tutto lo staff lo usa con
-            naturalezza, dalla segreteria alla poltrona.
-          </p>
         </Container>
       </section>
 
@@ -120,17 +252,17 @@ export default function Home() {
       <section className="py-24 sm:py-32">
         <Container>
           <Reveal>
-          <div className="rounded-[32px] bg-gradient-to-br from-brand-600 to-brand-700 px-8 py-16 text-center text-white sm:px-16 sm:py-24">
-            <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-              Pronto a semplificare il tuo studio?
-            </h2>
-            <p className="mx-auto mt-5 max-w-xl text-lg text-white/80">
-              Prenota una demo gratuita: ti mostriamo Holyndent in 20 minuti, senza impegno.
-            </p>
-            <Button href="/contatti" variant="light" className="mt-10">
-              Richiedi una demo
-            </Button>
-          </div>
+            <div className="rounded-[32px] bg-gradient-to-br from-brand-600 to-brand-700 px-8 py-16 text-center text-white sm:px-16 sm:py-24">
+              <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">
+                Pronto a semplificare il tuo studio?
+              </h2>
+              <p className="mx-auto mt-5 max-w-xl text-lg text-white/80">
+                Prenota una demo gratuita: ti mostriamo Holyndent dal vivo, senza impegno.
+              </p>
+              <Button href="/contatti" variant="light" className="mt-10">
+                Richiedi una demo
+              </Button>
+            </div>
           </Reveal>
         </Container>
       </section>
