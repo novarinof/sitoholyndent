@@ -11,9 +11,9 @@ import ScrollRevealText from "@/components/motion/ScrollRevealText";
 import CountUp from "@/components/motion/CountUp";
 
 const facts = [
-  { to: 7, suffix: " aree", t: "dello studio in un'unica app, dall'agenda al commercialista" },
-  { to: 3, suffix: " passaggi", t: "di conferma automatica via WhatsApp per ogni appuntamento" },
-  { to: 1, suffix: " clic", t: "per incassare dallo scadenzario chi deve ancora pagare" },
+  { to: 3, suffix: " sedute", t: "di igiene recuperate al mese dai recall pagano l'abbonamento" },
+  { to: 30, suffix: " giorni", t: "di prova con i pazienti del tuo studio importati" },
+  { to: 0, suffix: " installazioni", t: "tutto in cloud, accessibile da ovunque" },
 ];
 
 const aiQuestions = [
@@ -30,19 +30,19 @@ export default function Home() {
         <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[640px] bg-[radial-gradient(60%_60%_at_50%_0%,var(--color-brand-50),transparent)]" />
         <HeroIntro className="mx-auto w-full max-w-6xl px-5 text-center sm:px-8">
           <p data-hero-fade className="text-sm font-medium text-brand-600">
-            Il gestionale per lo studio dentistico
+            Il gestionale cloud per studi dentistici nato con l'AI
           </p>
           <h1 className="mx-auto mt-5 max-w-4xl text-5xl font-semibold leading-[1.05] tracking-tight sm:text-7xl lg:text-8xl">
             <span className="hero-line block overflow-hidden pb-[0.08em]">
               <span className="block">Il tuo studio.</span>
             </span>
             <span className="hero-line block overflow-hidden pb-[0.08em]">
-              <span className="text-gradient block">Finalmente semplice.</span>
+              <span className="block"><span className="marker">Finalmente semplice.</span></span>
             </span>
           </h1>
           <p data-hero-fade className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">
-            Agenda, cartella clinica, preventivi, incassi e conferme via WhatsApp in un unico posto.
-            Con un'AI che ti dice com'è andato il mese.
+            Agenda, cartella clinica, preventivi, incassi e recall in un unico posto, in cloud.
+            Con l'AI inclusa nel piano, non come modulo a parte.
           </p>
           <div data-hero-fade className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button href="/contatti">Richiedi una demo gratuita</Button>
@@ -108,13 +108,17 @@ export default function Home() {
       <section className="py-24 sm:py-32">
         <Container className="grid items-center gap-14 lg:grid-cols-2">
           <Reveal>
-            <p className="text-sm font-medium text-brand-600">Conferme automatiche</p>
+            <p className="flex items-center gap-2 text-sm font-medium text-brand-600">
+              Conferme automatiche
+              <span className="rounded-full bg-lime px-2.5 py-0.5 text-xs font-semibold text-ink">In arrivo</span>
+            </p>
             <h2 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
               Gli appuntamenti si confermano da soli.
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-muted">
-              Holyndent scrive ai pazienti su WhatsApp al posto tuo. Il paziente conferma con un
-              tocco, oppure chiede di spostare. Meno buchi in agenda, meno telefonate in segreteria.
+              Holyndent scrive ai pazienti al posto tuo, anche su WhatsApp Business. Il paziente
+              conferma con un tocco, oppure chiede di spostare. Meno buchi in agenda, meno telefonate
+              in segreteria.
             </p>
             <ol className="mt-8 space-y-4">
               {[
@@ -147,15 +151,16 @@ export default function Home() {
       <section className="overflow-hidden bg-ink py-28 text-white sm:py-40">
         <Container>
           <div className="text-center">
-            <p className="text-sm font-medium text-mint">Intelligenza artificiale</p>
+            <p className="text-sm font-medium text-lime">Intelligenza artificiale</p>
             <ScrollRevealText
               as="h2"
               text="Chiedi ai tuoi numeri. L'AI ti risponde."
               className="mx-auto mt-4 max-w-4xl text-4xl font-semibold leading-tight tracking-tight sm:text-6xl"
             />
             <p className="mx-auto mt-8 max-w-2xl text-lg text-white/70">
-              Scrive il riassunto del mese, prepara le campagne di richiamo e risponde alle tue
-              domande. Usa solo dati calcolati dal gestionale: non inventa cifre.
+              Scrive il riassunto del mese e risponde alle tue domande usando solo dati calcolati dal
+              gestionale. In studio prepara bozze di piani di cura e preventivi e trascrive la visita:
+              l'AI scrive, il dentista controlla e valida.
             </p>
           </div>
           <Reveal className="mt-12 flex flex-wrap justify-center gap-3" stagger={0.12}>
@@ -239,7 +244,7 @@ export default function Home() {
             ))}
             <Link
               href="/contatti"
-              className="flex flex-col justify-between rounded-3xl bg-brand-600 p-8 text-white transition hover:-translate-y-1 hover:bg-brand-700"
+              className="flex flex-col justify-between rounded-3xl bg-lime p-8 text-ink transition hover:-translate-y-1 hover:bg-lime-600"
             >
               <h3 className="text-xl font-semibold">Vuoi vederlo con i tuoi casi?</h3>
               <span className="mt-6 text-sm font-medium">Richiedi una demo →</span>
@@ -252,14 +257,15 @@ export default function Home() {
       <section className="py-24 sm:py-32">
         <Container>
           <Reveal>
-            <div className="rounded-[32px] bg-gradient-to-br from-brand-600 to-brand-700 px-8 py-16 text-center text-white sm:px-16 sm:py-24">
+            <div className="rounded-[32px] bg-lime px-8 py-16 text-center text-ink sm:px-16 sm:py-24">
               <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">
                 Pronto a semplificare il tuo studio?
               </h2>
-              <p className="mx-auto mt-5 max-w-xl text-lg text-white/80">
-                Prenota una demo gratuita: ti mostriamo Holyndent dal vivo, senza impegno.
+              <p className="mx-auto mt-5 max-w-xl text-lg text-ink/75">
+                Demo online di 45 minuti, poi 30 giorni di prova con i tuoi pazienti. Il passaggio dal
+                vecchio gestionale lo facciamo noi.
               </p>
-              <Button href="/contatti" variant="light" className="mt-10">
+              <Button href="/contatti" variant="dark" className="mt-10">
                 Richiedi una demo
               </Button>
             </div>

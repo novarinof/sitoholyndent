@@ -3,51 +3,37 @@ import Container from "@/components/Container";
 import PageHero from "@/components/PageHero";
 import Button from "@/components/Button";
 import Reveal from "@/components/motion/Reveal";
+import PricingPlans from "./PricingPlans";
 
 export const metadata: Metadata = { title: "Prezzi" };
 
-const plans = [
-  {
-    name: "Start",
-    price: "€ —",
-    desc: "Per lo studio che inizia o con una sola poltrona.",
-    items: ["1 poltrona", "Agenda e pazienti", "Cartella clinica", "Supporto via email"],
-    highlight: false,
-  },
-  {
-    name: "Studio",
-    price: "€ —",
-    desc: "La scelta più completa per lo studio in crescita.",
-    items: [
-      "Fino a 4 poltrone",
-      "Tutto il piano Start",
-      "Preventivi e fatturazione",
-      "Promemoria automatici",
-      "Supporto prioritario",
-    ],
-    highlight: true,
-  },
-  {
-    name: "Clinica",
-    price: "Su misura",
-    desc: "Per cliniche e studi con più sedi.",
-    items: ["Poltrone illimitate", "Più sedi", "Statistiche avanzate", "Referente dedicato"],
-    highlight: false,
-  },
+const steps = [
+  { t: "Demo online", d: "45 minuti su dati di esempio: recall automatici, preventivo con l'AI, trascrizione della visita." },
+  { t: "Prova di 30 giorni", d: "Importiamo una prova dei tuoi pazienti: vedi il tuo studio dentro Holyndent." },
+  { t: "Avvio in 2-3 settimane", d: "Migrazione completa, due sessioni di formazione e partenza in una giornata leggera." },
+  { t: "Ti seguiamo per 90 giorni", d: "Ci sentiamo dopo 7, 30 e 90 giorni per sistemare ogni dettaglio." },
 ];
 
 const faqs = [
   {
-    q: "Posso provare Holyndent prima di abbonarmi?",
-    a: "Sì. Prenota una demo gratuita e ti mostriamo il gestionale con i casi del tuo studio.",
+    q: "Cosa comprende l'attivazione?",
+    a: "Import dei dati dal tuo vecchio gestionale, configurazione dello studio, due sessioni di formazione e assistenza il giorno dell'avvio. Si può pagare in 3 rate.",
   },
   {
-    q: "Posso importare i dati dal mio vecchio gestionale?",
-    a: "Sì, ti aiutiamo noi a trasferire pazienti, appuntamenti e storico.",
+    q: "L'AI è a pagamento a parte?",
+    a: "No. Nel piano Smart e Clinic l'AI è inclusa. Prepara bozze di piani, preventivi e trascrizioni che il dentista controlla e valida sempre.",
   },
   {
-    q: "C'è un vincolo di durata?",
-    a: "Da definire. Questa risposta verrà aggiornata con le condizioni reali.",
+    q: "Ci sono costi extra?",
+    a: "Solo a consumo: SMS a 0,09 € l'uno e conversazioni WhatsApp oltre le 300 incluse, a costo più 20%.",
+  },
+  {
+    q: "Devo installare qualcosa?",
+    a: "No. Holyndent è in cloud: funziona dal browser, in studio e fuori, con dati in UE e backup.",
+  },
+  {
+    q: "Ho già un gestionale. Il cambio è complicato?",
+    a: "Lo facciamo noi: importiamo i tuoi dati, formiamo lo staff e ti seguiamo il giorno della partenza.",
   },
 ];
 
@@ -56,60 +42,59 @@ export default function PrezziPage() {
     <>
       <PageHero
         eyebrow="Prezzi"
-        title="Semplice anche nel prezzo."
-        subtitle="Piani chiari, senza costi nascosti. I prezzi definitivi saranno pubblicati a breve."
+        title="Prezzi pubblici. Nessuna trattativa."
+        subtitle="Tre piani chiari, con l'AI inclusa e non come modulo a parte. Tre sedute di igiene recuperate al mese dai recall pagano l'abbonamento."
       />
 
+      <Container className="pb-16">
+        <PricingPlans />
+      </Container>
+
+      {/* Founding member */}
       <Container className="pb-24">
-        <Reveal className="grid gap-6 lg:grid-cols-3" stagger={0.12}>
-          {plans.map((p) => (
-            <div
-              key={p.name}
-              className={`flex flex-col rounded-[28px] p-8 ${
-                p.highlight ? "bg-ink text-white" : "bg-soft"
-              }`}
-            >
-              {p.highlight && (
-                <span className="mb-4 w-fit rounded-full bg-white/10 px-3 py-1 text-xs font-medium">
-                  Il più scelto
-                </span>
-              )}
-              <h2 className="text-2xl font-semibold">{p.name}</h2>
-              <p className={`mt-2 ${p.highlight ? "text-white/70" : "text-muted"}`}>{p.desc}</p>
-              <div className="mt-8 text-5xl font-semibold tracking-tight">
-                {p.price}
-                {p.price.startsWith("€") && (
-                  <span className={`text-base font-normal ${p.highlight ? "text-white/60" : "text-muted"}`}>
-                    {" "}
-                    /mese
-                  </span>
-                )}
-              </div>
-              <ul className="mt-8 flex-1 space-y-3">
-                {p.items.map((i) => (
-                  <li key={i} className="flex gap-3">
-                    <span className={p.highlight ? "text-mint" : "text-brand-600"}>✓</span>
-                    {i}
-                  </li>
-                ))}
-              </ul>
-              <Button
-                href="/contatti"
-                variant={p.highlight ? "light" : "primary"}
-                className="mt-10 w-full"
-              >
-                {p.name === "Clinica" ? "Contattaci" : "Richiedi una demo"}
+        <Reveal>
+          <div className="grid items-center gap-8 rounded-[32px] bg-lime p-8 text-ink sm:p-12 lg:grid-cols-3">
+            <div className="lg:col-span-2">
+              <p className="text-sm font-semibold uppercase tracking-wider text-ink/60">Founding member</p>
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+                Per i primi 30 studi: attivazione a metà prezzo e canone −30% per 24 mesi.
+              </h2>
+              <p className="mt-4 text-lg text-ink/75">
+                In cambio ti chiediamo di raccontare la tua esperienza in un caso studio e di fare da
+                referenza per altri colleghi.
+              </p>
+            </div>
+            <div className="lg:text-right">
+              <Button href="/contatti" variant="dark">
+                Candida il tuo studio
               </Button>
             </div>
-          ))}
+          </div>
         </Reveal>
       </Container>
 
+      {/* Come funziona */}
+      <section className="pb-24">
+        <Container>
+          <h2 className="text-center text-3xl font-semibold tracking-tight sm:text-4xl">Come si parte</h2>
+          <Reveal className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" stagger={0.1}>
+            {steps.map((s, i) => (
+              <div key={s.t} className="rounded-3xl border border-line p-6">
+                <div className="grid h-9 w-9 place-items-center rounded-full bg-ink text-sm font-semibold text-white">
+                  {i + 1}
+                </div>
+                <h3 className="mt-5 text-lg font-semibold">{s.t}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{s.d}</p>
+              </div>
+            ))}
+          </Reveal>
+          <p className="mt-8 text-center text-muted">Presenti un collega? Per te un mese gratis.</p>
+        </Container>
+      </section>
+
       <section className="bg-soft py-24">
         <Container className="max-w-3xl">
-          <h2 className="text-center text-3xl font-semibold tracking-tight sm:text-4xl">
-            Domande frequenti
-          </h2>
+          <h2 className="text-center text-3xl font-semibold tracking-tight sm:text-4xl">Domande frequenti</h2>
           <div className="mt-12 divide-y divide-line rounded-3xl bg-white">
             {faqs.map((f) => (
               <details key={f.q} className="group p-6">

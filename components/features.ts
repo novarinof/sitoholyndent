@@ -5,6 +5,8 @@ export type Feature = {
   intro: string;
   bullets: string[];
   icon: string;
+  /** Funzioni non ancora attive: mostrate con l'etichetta "In arrivo". */
+  soon?: string[];
   screens: { src: string; alt: string }[];
 };
 
@@ -17,7 +19,7 @@ export const features: Feature[] = [
     intro:
       "Vista per giorno, settimana o mese, con una colonna per ogni operatore. Ogni appuntamento ha paziente, trattamento e note, colorato per chi lo esegue.",
     bullets: [
-      "Agenda per giorno, settimana e mese, divisa per dentista o igienista",
+      "Agenda per poltrona e operatore in tempo reale, con feed iCal",
       "Appuntamenti colorati per operatore, con trattamento e note",
       "La home ti ricorda gli appuntamenti passati da chiudere: completato, assente o disdetto",
       "Prenotazione online dal sito dello studio e da Google, solo con servizi e orari liberi",
@@ -36,7 +38,8 @@ export const features: Feature[] = [
       "Allergie, ASA, farmaci, rischio cariogeno e parodontale sempre in vista",
       "Piani di trattamento, diario clinico, impianti, imaging e laboratorio nella scheda",
       "Anamnesi inviata al paziente con un link o compilata in studio",
-      "Riassunto del paziente scritto dall'AI",
+      "Riassunto del paziente e trascrizione della visita preparati dall'AI, sempre controllati e validati dal dentista",
+      "Cartella parodontale e modulistica con firma OTP",
       "Note cliniche protette: ogni modifica resta nello storico",
     ],
     icon: "🦷",
@@ -48,13 +51,14 @@ export const features: Feature[] = [
   {
     id: "preventivi",
     title: "Preventivi, fatture e incassi",
-    short: "Preventivi firmati in studio, fatture col Sistema TS e uno scadenzario chiaro.",
+    short: "Preventivi firmati in studio, fatture sanitarie e uno scadenzario chiaro.",
     intro:
       "Dal preventivo alla fattura senza passaggi inutili. E lo scadenzario ti dice chi deve ancora pagare, da quanto tempo, con l'incasso in un clic.",
     bullets: [
-      "Preventivi con voci per dente, finanziamento, firma in studio e invio via WhatsApp",
+      "Preventivi con voci per dente e finanziamento, con bozza preparata dall'AI e validata dal dentista",
+      "Firma del preventivo in studio",
       "Preventivo accettato? Diventa piano di trattamento in automatico",
-      "Fatture sanitarie, bollo, Sistema TS e XML FatturaPA",
+      "Fatture sanitarie ai pazienti con bollo e numerazione, ed export per il Sistema TS",
       "Scadenzario: chi deve pagare e da quanti giorni, incasso in un clic",
       "Chiusura di giornata: incassato oggi e da incassare",
     ],
@@ -67,15 +71,19 @@ export const features: Feature[] = [
   {
     id: "comunicazione",
     title: "Comunicazione con i pazienti",
-    short: "Conferme automatiche via WhatsApp e campagne scritte dall'AI.",
+    short: "Conferme e recall automatici, con campagne scritte dall'AI.",
     intro:
-      "Gli appuntamenti si confermano da soli: promemoria tre giorni prima, sollecito il giorno prima e annullamento se il paziente non conferma. Meno buchi in agenda, meno telefonate.",
+      "Il paziente conferma l'appuntamento da un link e riceve i richiami al momento giusto. Meno buchi in agenda, meno telefonate.",
     bullets: [
-      "Promemoria 3 giorni prima, sollecito il giorno prima, annullamento se non confermato",
       "Il paziente conferma da un link, oppure chiede di spostare l'appuntamento",
-      "WhatsApp, email e SMS di riserva, nella fascia oraria che scegli tu",
-      "Campagne di richiamo con testo generato dall'AI e personalizzato per ogni paziente",
+      "Recall e campagne per segmenti di pazienti, con testo generato dall'AI e personalizzato",
+      "Questionari di soddisfazione",
       "Messaggi promozionali solo a chi ha dato il consenso, con link per disiscriversi",
+      "Modelli di messaggio e storico delle comunicazioni",
+    ],
+    soon: [
+      "Invii automatici programmati: promemoria 3 giorni prima, sollecito, annullamento se non confermato",
+      "WhatsApp Business ufficiale e SMS",
     ],
     icon: "💬",
     screens: [
@@ -91,11 +99,11 @@ export const features: Feature[] = [
       "Il materiale non finisce più all'improvviso: Holyndent ti avvisa quando un articolo è sotto scorta, anche dalla home.",
     bullets: [
       "Scorte minime e avviso \"sotto scorta\" anche in home",
-      "Carico, scarico e inventario; prelievo con codice a barre da tablet",
-      "Fornitori, fatture di acquisto da XML, scadenzario pagamenti e spese ricorrenti",
+      "Fornitori, lettura AI delle fatture di acquisto, spese ricorrenti",
       "Lavori di laboratorio con prescrizione, allegati STL e foto, consegne e conformità",
       "Registro radiologico con export Excel",
     ],
+    soon: ["Magazzino completo: carico, scarico, inventario e prelievo con codice a barre"],
     icon: "📦",
     screens: [{ src: "/screens/02-home-ricontattare-scorte.jpg", alt: "Pazienti da ricontattare e articoli sotto scorta" }],
   },
@@ -123,16 +131,17 @@ export const features: Feature[] = [
   {
     id: "impostazioni",
     title: "Impostazioni, sicurezza e privacy",
-    short: "Permessi per lo staff, listini, consensi e i tuoi dati sempre esportabili.",
+    short: "Permessi per lo staff, listini, consensi, e i tuoi dati in cloud in UE.",
     intro:
-      "Configuri lo studio passo passo con una procedura guidata, e porti dentro i dati dal gestionale che usi oggi.",
+      "Configuri lo studio passo passo con una procedura guidata. I dati dal gestionale che usi oggi li importiamo noi.",
     bullets: [
       "Staff e permessi, orari e ferie per dentista, poltrone e turni",
       "Prestazioni e listini per area, convenzioni, consensi e moduli",
-      "Registro delle attività e uscita automatica per inattività",
-      "Export completo dei dati dello studio, in ogni momento",
-      "Importazione dati da altri gestionali",
+      "Multi-studio con ruoli e permessi",
+      "In cloud con dati in UE e backup: niente da installare",
+      "Il passaggio dal tuo gestionale attuale lo facciamo noi: import, formazione e avvio assistito",
     ],
+    soon: ["Autenticazione a due fattori, registro accessi ed export completo dei dati"],
     icon: "🔒",
     screens: [],
   },

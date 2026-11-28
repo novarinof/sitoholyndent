@@ -12,6 +12,8 @@
   --color-brand-600: #4e40d3;
   --color-brand-700: #3f32b3;
   --color-mint: #22b8cf;
+  --color-lime: #dddc00;
+  --color-lime-600: #c8c700;
 }
 
 /* Stato iniziale delle animazioni d'ingresso: solo se il JS è attivo e
@@ -28,6 +30,12 @@ body {
   background: #ffffff;
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
+}
+
+.marker {
+  background-image: linear-gradient(transparent 60%, var(--color-lime) 60%, var(--color-lime) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .text-gradient {

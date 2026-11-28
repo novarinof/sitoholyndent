@@ -53,6 +53,18 @@ export default function FunzionalitaPage() {
                         </li>
                       ))}
                     </ul>
+                    {f.soon && (
+                      <div className="mt-8 rounded-2xl border border-line bg-white p-5">
+                        <span className="rounded-full bg-lime px-2.5 py-0.5 text-xs font-semibold text-ink">
+                          In arrivo
+                        </span>
+                        <ul className="mt-3 space-y-2 text-muted">
+                          {f.soon.map((x) => (
+                            <li key={x}>{x}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </div>
                   {main && (
                     <div className={`lg:col-span-3 ${i % 2 === 1 ? "lg:order-first" : ""}`}>

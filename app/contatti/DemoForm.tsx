@@ -49,9 +49,9 @@ export default function DemoForm() {
           <option value="" disabled>
             Seleziona
           </option>
-          <option>1</option>
-          <option>2–4</option>
-          <option>5 o più</option>
+          <option>1–2</option>
+          <option>3–4</option>
+          <option>5 o più, o più sedi</option>
         </select>
       </label>
       <label className="text-sm font-medium sm:col-span-2">
@@ -59,12 +59,12 @@ export default function DemoForm() {
         <textarea name="messaggio" rows={4} className={field} placeholder="Raccontaci del tuo studio…" />
       </label>
       <label className="flex items-start gap-3 text-sm text-muted sm:col-span-2">
-        <input required type="checkbox" className="mt-1 h-4 w-4 accent-brand-600" />
+        <input required type="checkbox" className="mt-1 h-4 w-4 accent-ink" />
         Acconsento al trattamento dei dati personali secondo la privacy policy.
       </label>
       <button
         type="submit"
-        className="rounded-full bg-brand-600 px-6 py-3.5 font-medium text-white transition hover:bg-brand-700 sm:col-span-2"
+        className="rounded-full bg-lime px-6 py-3.5 font-medium text-ink transition hover:bg-lime-600 sm:col-span-2"
       >
         Richiedi la demo
       </button>

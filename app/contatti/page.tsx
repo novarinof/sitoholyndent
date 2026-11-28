@@ -11,7 +11,7 @@ export default function ContattiPage() {
       <PageHero
         eyebrow="Contatti"
         title="Richiedi una demo gratuita."
-        subtitle="Compila il modulo: ti ricontattiamo entro un giorno lavorativo per fissare una presentazione di 20 minuti."
+        subtitle="Compila il modulo: ti ricontattiamo per fissare una demo online di 45 minuti. Poi puoi provare Holyndent per 30 giorni con i tuoi pazienti."
       />
 
       <Container className="pb-24 sm:pb-32">

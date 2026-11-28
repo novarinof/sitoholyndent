@@ -29,8 +29,8 @@ export default function Footer() {
           <div className="md:col-span-2">
             <Logo />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-              Il gestionale che semplifica la vita dello studio dentistico. Più tempo per i
-              pazienti, meno tempo sulle scartoffie.
+              Il gestionale cloud per studi dentistici nato con l'AI. Più tempo per i pazienti,
+              meno tempo sulle scartoffie.
             </p>
           </div>
           {columns.map((c) => (

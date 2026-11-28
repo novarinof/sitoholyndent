@@ -9,11 +9,11 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   title: {
-    default: "Holyndent — Il gestionale per lo studio dentistico",
+    default: "Holyndent: il gestionale cloud per studi dentistici nato con l'AI",
     template: "%s · Holyndent",
   },
   description:
-    "Holyndent è il gestionale semplice e completo per studi dentistici: agenda, pazienti, cartella clinica, preventivi e fatturazione in un unico posto.",
+    "Holyndent è il gestionale cloud per studi dentistici nato con l'AI: agenda, cartella clinica, preventivi, incassi e recall automatici, a prezzo pubblico e trasparente.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
