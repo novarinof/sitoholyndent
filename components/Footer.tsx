@@ -1,6 +1,18 @@
 import Link from "next/link";
 import Container from "./Container";
 import Logo from "./Logo";
+import { SOCIALS } from "@/lib/site";
+
+const socialIcons: Record<string, React.ReactNode> = {
+  Facebook: <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z" />,
+  Instagram: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+    </>
+  ),
+};
 
 const columns = [
   {
@@ -34,6 +46,22 @@ export default function Footer() {
               Il gestionale cloud per studi dentistici nato con l'AI. Più tempo per i pazienti,
               meno tempo sulle scartoffie.
             </p>
+            <div className="mt-6 flex gap-3">
+              {SOCIALS.map((so) => (
+                <a
+                  key={so.name}
+                  href={so.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Holyndent su ${so.name}`}
+                  className="grid h-10 w-10 place-items-center rounded-full border border-line bg-white text-ink transition hover:border-ink hover:bg-lime"
+                >
+                  <svg aria-hidden viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    {socialIcons[so.name]}
+                  </svg>
+                </a>
+              ))}
+            </div>
           </div>
           {columns.map((c) => (
             <div key={c.title}>
