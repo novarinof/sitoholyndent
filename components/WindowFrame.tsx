@@ -1,15 +1,17 @@
-import Image from "next/image";
+import Scaled from "./screens/Scaled";
+import { SCREENS, type ScreenId } from "./screens/Screens";
 
-/** Screenshot del gestionale dentro una finestra con i tre pallini, più leggera del portatile. */
+/** Schermata del gestionale (ridisegnata) dentro una finestra con i tre pallini, più leggera del portatile. */
 export default function WindowFrame({
-  src,
+  screen,
   alt,
   className = "",
 }: {
-  src: string;
+  screen: ScreenId;
   alt: string;
   className?: string;
 }) {
+  const Screen = SCREENS[screen];
   return (
     <div
       className={`overflow-hidden rounded-2xl border border-line bg-white shadow-[0_30px_80px_-30px_rgba(78,64,211,0.35)] ${className}`}
@@ -19,14 +21,9 @@ export default function WindowFrame({
         <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
       </div>
-      <Image
-        src={src}
-        alt={alt}
-        width={800}
-        height={500}
-        sizes="(min-width: 1024px) 560px, 92vw"
-        className="block h-auto w-full"
-      />
+      <Scaled label={alt}>
+            <Screen />
+          </Scaled>
     </div>
   );
 }

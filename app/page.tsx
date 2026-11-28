@@ -62,9 +62,8 @@ export default function Home() {
         <Container className="mt-16 sm:mt-24">
           <ScrollTilt>
             <LaptopFrame
-              src="/screens/01-home-dashboard.jpg"
+              screen="dashboard"
               alt="La home di Holyndent: appuntamenti di oggi, incassi del mese, pazienti e cose da fare"
-              priority
             />
           </ScrollTilt>
         </Container>
@@ -126,7 +125,7 @@ export default function Home() {
           </Reveal>
           <div className="mt-14 sm:mt-20">
             <ScrollTilt>
-              <LaptopFrame src="/screens/05-odontogramma.jpg" alt="Odontogramma interattivo del paziente" />
+              <LaptopFrame screen="odontogramma" alt="Odontogramma interattivo del paziente" />
             </ScrollTilt>
           </div>
         </Container>
@@ -236,18 +235,18 @@ export default function Home() {
               {
                 t: "Scadenzario incassi",
                 d: "Chi deve ancora pagare, da quanti giorni e quanto. Incassi con un clic.",
-                src: "/screens/07-scadenzario-incassi.jpg",
+                screen: "scadenzario" as const,
               },
               {
                 t: "Conversione dei preventivi",
                 d: "Da prima visita a preventivo accettato, dentista per dentista.",
-                src: "/screens/14-conversioni-preventivi.jpg",
+                screen: "conversioni" as const,
               },
             ].map((c) => (
               <div key={c.t} className="rounded-[28px] bg-soft p-6 sm:p-8">
                 <h3 className="text-2xl font-semibold">{c.t}</h3>
                 <p className="mt-2 text-muted">{c.d}</p>
-                <WindowFrame src={c.src} alt={c.t} className="mt-8" />
+                <WindowFrame screen={c.screen} alt={c.t} className="mt-8" />
               </div>
             ))}
           </Reveal>

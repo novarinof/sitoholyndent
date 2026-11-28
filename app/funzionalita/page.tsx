@@ -85,11 +85,11 @@ export default function FunzionalitaPage() {
                   </div>
                   {main && (
                     <div className={`lg:col-span-3 ${i % 2 === 1 ? "lg:order-first" : ""}`}>
-                      <LaptopFrame src={main.src} alt={main.alt} />
+                      <LaptopFrame screen={main.screen} alt={main.alt} />
                       {extra.length > 0 && (
                         <div className={`mt-8 grid gap-5 ${extra.length > 1 ? "sm:grid-cols-2" : ""}`}>
                           {extra.map((s) => (
-                            <WindowFrame key={s.src} src={s.src} alt={s.alt} />
+                            <WindowFrame key={s.screen} screen={s.screen} alt={s.alt} />
                           ))}
                         </div>
                       )}

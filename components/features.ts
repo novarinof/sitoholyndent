@@ -1,3 +1,5 @@
+import type { ScreenId } from "./screens/Screens";
+
 export type Feature = {
   id: string;
   title: string;
@@ -7,7 +9,7 @@ export type Feature = {
   icon: string;
   /** Funzioni non ancora attive: mostrate con l'etichetta "In arrivo". */
   soon?: string[];
-  screens: { src: string; alt: string }[];
+  screens: { screen: ScreenId; alt: string }[];
 };
 
 /** Le 7 aree del gestionale, dal riepilogo delle funzionalità reali. */
@@ -25,7 +27,7 @@ export const features: Feature[] = [
       "Prenotazione online dal sito dello studio e da Google, solo con servizi e orari liberi",
     ],
     icon: "📅",
-    screens: [{ src: "/screens/06-agenda-giorno.jpg", alt: "Agenda del giorno divisa per dentista" }],
+    screens: [{ screen: "agenda", alt: "Agenda del giorno divisa per dentista" }],
   },
   {
     id: "pazienti",
@@ -44,8 +46,8 @@ export const features: Feature[] = [
     ],
     icon: "🦷",
     screens: [
-      { src: "/screens/05-odontogramma.jpg", alt: "Odontogramma interattivo del paziente" },
-      { src: "/screens/04-scheda-paziente.jpg", alt: "Scheda paziente con anagrafica e avvisi clinici" },
+      { screen: "odontogramma", alt: "Odontogramma interattivo del paziente" },
+      { screen: "paziente", alt: "Scheda paziente con anagrafica e avvisi clinici" },
     ],
   },
   {
@@ -64,8 +66,8 @@ export const features: Feature[] = [
     ],
     icon: "💶",
     screens: [
-      { src: "/screens/07-scadenzario-incassi.jpg", alt: "Scadenzario dei pagamenti da incassare" },
-      { src: "/screens/15-preventivi-paziente.jpg", alt: "Preventivi del paziente con firma e invio WhatsApp" },
+      { screen: "scadenzario", alt: "Scadenzario dei pagamenti da incassare" },
+      { screen: "preventivi", alt: "Preventivi del paziente con firma e invio WhatsApp" },
     ],
   },
   {
@@ -88,8 +90,7 @@ export const features: Feature[] = [
     ],
     icon: "💬",
     screens: [
-      { src: "/screens/08-promemoria-automatici.jpg", alt: "Flusso automatico di conferma appuntamento via WhatsApp" },
-      { src: "/screens/09-campagne-whatsapp-ai.jpg", alt: "Campagna WhatsApp con testo generato dall'AI" },
+      { screen: "promemoria", alt: "Flusso automatico di conferma appuntamento via WhatsApp" },
     ],
   },
   {
@@ -106,7 +107,7 @@ export const features: Feature[] = [
     ],
     soon: ["Magazzino completo: carico, scarico, inventario e prelievo con codice a barre"],
     icon: "📦",
-    screens: [{ src: "/screens/02-home-ricontattare-scorte.jpg", alt: "Pazienti da ricontattare e articoli sotto scorta" }],
+    screens: [{ screen: "magazzino", alt: "Magazzino con articoli sotto scorta" }],
   },
   {
     id: "analisi",
@@ -126,9 +127,8 @@ export const features: Feature[] = [
     ],
     icon: "📈",
     screens: [
-      { src: "/screens/11-analisi-mese-ai.jpg", alt: "Il mese dello studio con riassunto e domande all'AI" },
-      { src: "/screens/14-conversioni-preventivi.jpg", alt: "Conversioni da prima visita a preventivo accettato" },
-      { src: "/screens/13-analisi-pazienti.jpg", alt: "Analisi dei pazienti e nuovi pazienti per mese" },
+      { screen: "conversioni", alt: "Conversioni da prima visita a preventivo accettato" },
+      { screen: "pazientiAnalisi", alt: "Analisi dei pazienti e nuovi pazienti per mese" },
     ],
   },
   {
@@ -146,6 +146,6 @@ export const features: Feature[] = [
     ],
     soon: ["Autenticazione a due fattori, registro accessi ed export completo dei dati"],
     icon: "🔒",
-    screens: [],
+    screens: [{ screen: "impostazioni", alt: "Staff e permessi dello studio" }],
   },
 ];
