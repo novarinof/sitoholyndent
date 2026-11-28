@@ -38,8 +38,7 @@ export const features: Feature[] = [
       "Allergie, ASA, farmaci, rischio cariogeno e parodontale sempre in vista",
       "Piani di trattamento, diario clinico, impianti, imaging e laboratorio nella scheda",
       "Anamnesi inviata al paziente con un link o compilata in studio",
-      "Riassunto del paziente e trascrizione della visita preparati dall'AI, sempre controllati e validati dal dentista",
-      "Cartella parodontale e modulistica con firma OTP",
+      "Consensi e moduli inviati al paziente e firmati con OTP, senza carta",
       "Note cliniche protette: ogni modifica resta nello storico",
     ],
     icon: "🦷",
@@ -55,10 +54,10 @@ export const features: Feature[] = [
     intro:
       "Dal preventivo alla fattura senza passaggi inutili. E lo scadenzario ti dice chi deve ancora pagare, da quanto tempo, con l'incasso in un clic.",
     bullets: [
-      "Preventivi con voci per dente e finanziamento, con bozza preparata dall'AI e validata dal dentista",
+      "Preventivi con voci per dente e finanziamento",
       "Firma del preventivo in studio",
       "Preventivo accettato? Diventa piano di trattamento in automatico",
-      "Fatture sanitarie ai pazienti con bollo e numerazione, ed export per il Sistema TS",
+      "Fatture sanitarie ai pazienti con bollo e numerazione, e invio diretto al Sistema TS",
       "Scadenzario: chi deve pagare e da quanti giorni, incasso in un clic",
       "Chiusura di giornata: incassato oggi e da incassare",
     ],

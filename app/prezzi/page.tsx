@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 const steps = [
-  { t: "Demo online", d: "45 minuti su dati di esempio: recall automatici, preventivo con l'AI, trascrizione della visita." },
+  { t: "Demo online", d: "45 minuti su dati di esempio: agenda, recall, preventivi e incassi, controllo di gestione." },
   { t: "Prova di 30 giorni", d: "Importiamo una prova dei tuoi pazienti: vedi il tuo studio dentro Holyndent." },
   { t: "Avvio in 2-3 settimane", d: "Migrazione completa, due sessioni di formazione e partenza in una giornata leggera." },
   { t: "Ti seguiamo per 90 giorni", d: "Ci sentiamo dopo 7, 30 e 90 giorni per sistemare ogni dettaglio." },

@@ -38,7 +38,7 @@ const story = [
 
 const values = [
   { t: "Semplice, davvero", d: "Se serve un corso per usarlo, lo abbiamo progettato male. Lo staff deve trovarsi a casa dal primo giorno." },
-  { t: "AI che aiuta, non che decide", d: "L'AI prepara bozze e fa i conti. Le decisioni cliniche restano sempre al dentista." },
+  { t: "AI che aiuta, non che decide", d: "L'AI si occupa di carte e conti. Le decisioni cliniche restano sempre al dentista." },
   { t: "Prezzi chiari", d: "Prezzi pubblici, senza trattative e senza moduli nascosti da aggiungere dopo." },
   { t: "Ti rispondiamo, e ti ascoltiamo", d: "Tanti dentisti ci hanno detto che il loro gestionale non li segue. Da noi parli con persone vere: facciamo noi il passaggio, ti seguiamo anche dopo, e ogni richiesta diventa un miglioramento." },
 ];

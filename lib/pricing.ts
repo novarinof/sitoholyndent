@@ -22,7 +22,7 @@ export const plans = [
     activation: "990",
     items: [
       "Tutto Essenziale, più:",
-      "AI inclusa: trascrizione della visita, bozze di piani e preventivi, lettura fatture di acquisto",
+      "AI inclusa per la parte amministrativa: fatture dei fornitori, campagne, riassunto del mese",
       "Recall e comunicazioni ai pazienti",
       "WhatsApp: 300 conversazioni al mese",
       "Percorso pazienti, analisi e magazzino",
