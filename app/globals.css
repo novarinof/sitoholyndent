@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-ink: #0a0a0a;
+  --color-muted: #6b6b6b;
+  --color-line: #e5e5e5;
+  --color-soft: #f8f8f8;
+  --color-brand-50: #f1f0fd;
+  --color-brand-100: #e2dffb;
+  --color-brand-500: #6557e8;
+  --color-brand-600: #4e40d3;
+  --color-brand-700: #3f32b3;
+  --color-mint: #22b8cf;
+  --color-lime: #dddc00;
+  --color-lime-600: #c8c700;
+}
+
+/* Stato iniziale delle animazioni d'ingresso: solo se il JS è attivo e
+   l'utente non ha chiesto di ridurre il movimento (classe .motion su <html>). */
+.motion .hero-line > span {
+  transform: translateY(110%);
+}
+.motion [data-hero-fade] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+/* Rete di sicurezza: se le animazioni non partono, dopo 2,5 s il testo compare comunque. */
+.motion .hero-line > span,
+.motion [data-hero-fade] {
+  animation: hero-failsafe 0s linear 2.5s forwards;
+}
+@keyframes hero-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Etichetta sopra i titoli, stile Odonto360: monospace maiuscolo con trattino davanti. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+.eyebrow::before {
+  content: "";
+  width: 2.5rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.wave-bar {
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wave-bar {
+    animation: wave 1.1s ease-in-out infinite alternate;
+  }
+}
+@keyframes wave {
+  from { transform: scaleY(0.35); }
+  to { transform: scaleY(1); }
+}
+
+.marker {
+  background-image: linear-gradient(transparent 60%, var(--color-lime) 60%, var(--color-lime) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--color-brand-600), var(--color-mint));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
