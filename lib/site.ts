@@ -1,0 +1,14 @@
+/** Dati comuni per SEO e dati strutturati. Cambiare SITE_URL quando ci sarà il dominio definitivo. */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://sitoholyndent.vercel.app").replace(/\/$/, "");
+export const SITE_NAME = "Holyndent";
+export const SITE_CLAIM = "Il gestionale cloud per studi dentistici nato con l'AI";
+export const SITE_DESCRIPTION =
+  "Holyndent è il gestionale cloud per studi dentistici nato con l'AI: agenda, cartella clinica con odontogramma, preventivi, incassi, recall e analisi in un'unica app, a prezzo pubblico e trasparente.";
+
+/** Campi Open Graph da ripetere nelle pagine: Next non li eredita se la pagina definisce openGraph. */
+export const OG_DEFAULTS = {
+  type: "website" as const,
+  locale: "it_IT",
+  siteName: SITE_NAME,
+  images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${SITE_NAME}: ${SITE_CLAIM}` }],
+};

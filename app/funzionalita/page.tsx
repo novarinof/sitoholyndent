@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_DEFAULTS } from "@/lib/site";
 import Link from "next/link";
 import Container from "@/components/Container";
 import PageHero from "@/components/PageHero";
@@ -7,12 +8,21 @@ import LaptopFrame from "@/components/LaptopFrame";
 import WindowFrame from "@/components/WindowFrame";
 import { features } from "@/components/features";
 import Reveal from "@/components/motion/Reveal";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumb } from "@/lib/jsonld";
 
-export const metadata: Metadata = { title: "Funzionalità" };
+export const metadata: Metadata = {
+  title: "Funzionalità del gestionale per studi dentistici",
+  description:
+    "Agenda per poltrona, cartella clinica con odontogramma interattivo, preventivi, fatture e scadenzario incassi, recall e campagne con l'AI, magazzino e analisi: tutte le funzionalità di Holyndent.",
+  alternates: { canonical: "/funzionalita" },
+  openGraph: { ...OG_DEFAULTS, title: "Funzionalità del gestionale per studi dentistici | Holyndent", url: "/funzionalita" },
+};
 
 export default function FunzionalitaPage() {
   return (
     <>
+      <JsonLd data={breadcrumb("Funzionalità", "/funzionalita")} />
       <PageHero
         eyebrow="Funzionalità"
         title="Ogni strumento dello studio, in un'unica app."

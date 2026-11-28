@@ -1,11 +1,21 @@
 import type { Metadata } from "next";
+import { OG_DEFAULTS } from "@/lib/site";
 import Container from "@/components/Container";
 import PageHero from "@/components/PageHero";
 import Button from "@/components/Button";
 import Reveal from "@/components/motion/Reveal";
 import PricingPlans from "./PricingPlans";
+import { faqs } from "@/lib/faqs";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumb, faqJsonLd, productJsonLd } from "@/lib/jsonld";
 
-export const metadata: Metadata = { title: "Prezzi" };
+export const metadata: Metadata = {
+  title: "Prezzi del gestionale per studi dentistici",
+  description:
+    "Prezzi pubblici di Holyndent: Essenziale 149 €, Smart 239 € e Clinic 399 € al mese (IVA esclusa), con AI inclusa. Attivazione e migrazione dal vecchio gestionale in 3 rate.",
+  alternates: { canonical: "/prezzi" },
+  openGraph: { ...OG_DEFAULTS, title: "Prezzi del gestionale per studi dentistici | Holyndent", url: "/prezzi" },
+};
 
 const steps = [
   { t: "Demo online", d: "45 minuti su dati di esempio: recall automatici, preventivo con l'AI, trascrizione della visita." },
@@ -14,32 +24,13 @@ const steps = [
   { t: "Ti seguiamo per 90 giorni", d: "Ci sentiamo dopo 7, 30 e 90 giorni per sistemare ogni dettaglio." },
 ];
 
-const faqs = [
-  {
-    q: "Cosa comprende l'attivazione?",
-    a: "Import dei dati dal tuo vecchio gestionale, configurazione dello studio, due sessioni di formazione e assistenza il giorno dell'avvio. Si può pagare in 3 rate.",
-  },
-  {
-    q: "L'AI è a pagamento a parte?",
-    a: "No. Nel piano Smart e Clinic l'AI è inclusa. Prepara bozze di piani, preventivi e trascrizioni che il dentista controlla e valida sempre.",
-  },
-  {
-    q: "Ci sono costi extra?",
-    a: "Solo a consumo: SMS a 0,09 € l'uno e conversazioni WhatsApp oltre le 300 incluse, a costo più 20%.",
-  },
-  {
-    q: "Devo installare qualcosa?",
-    a: "No. Holyndent è in cloud: funziona dal browser, in studio e fuori, con dati in UE e backup.",
-  },
-  {
-    q: "Ho già un gestionale. Il cambio è complicato?",
-    a: "Lo facciamo noi: importiamo i tuoi dati, formiamo lo staff e ti seguiamo il giorno della partenza.",
-  },
-];
 
 export default function PrezziPage() {
   return (
     <>
+      <JsonLd data={productJsonLd} />
+      <JsonLd data={faqJsonLd} />
+      <JsonLd data={breadcrumb("Prezzi", "/prezzi")} />
       <PageHero
         eyebrow="Prezzi"
         title="Prezzi pubblici. Nessuna trattativa."

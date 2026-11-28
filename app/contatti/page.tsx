@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
+import { OG_DEFAULTS } from "@/lib/site";
 import Container from "@/components/Container";
 import PageHero from "@/components/PageHero";
 import DemoForm from "./DemoForm";
 
-export const metadata: Metadata = { title: "Contatti e demo" };
+export const metadata: Metadata = {
+  title: "Richiedi una demo",
+  description:
+    "Richiedi una demo online di 45 minuti di Holyndent, il gestionale cloud per studi dentistici nato con l'AI, e prova 30 giorni con i tuoi pazienti.",
+  alternates: { canonical: "/contatti" },
+  openGraph: { ...OG_DEFAULTS, title: "Richiedi una demo | Holyndent", url: "/contatti" },
+};
 
 export default function ContattiPage() {
   return (

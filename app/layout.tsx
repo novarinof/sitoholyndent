@@ -4,16 +4,40 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/motion/SmoothScroll";
+import JsonLd from "@/components/JsonLd";
+import { organizationJsonLd } from "@/lib/jsonld";
+import { SITE_URL, SITE_NAME, SITE_CLAIM, SITE_DESCRIPTION } from "@/lib/site";
 
 const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Holyndent: il gestionale cloud per studi dentistici nato con l'AI",
-    template: "%s · Holyndent",
+    default: `${SITE_NAME}: ${SITE_CLAIM.charAt(0).toLowerCase()}${SITE_CLAIM.slice(1)}`,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Holyndent è il gestionale cloud per studi dentistici nato con l'AI: agenda, cartella clinica, preventivi, incassi e recall automatici, a prezzo pubblico e trasparente.",
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: [
+    "gestionale studio dentistico",
+    "software dentista",
+    "gestionale odontoiatrico cloud",
+    "odontogramma",
+    "cartella clinica dentista",
+    "recall pazienti",
+    "gestionale dentista AI",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "it_IT",
+    siteName: SITE_NAME,
+    title: `${SITE_NAME}: ${SITE_CLAIM.charAt(0).toLowerCase()}${SITE_CLAIM.slice(1)}`,
+    description: SITE_DESCRIPTION,
+    url: "/",
+  },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -27,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="font-sans min-h-screen flex flex-col">
+        <JsonLd data={organizationJsonLd} />
         <SmoothScroll />
         <Header />
         <main className="flex-1">{children}</main>

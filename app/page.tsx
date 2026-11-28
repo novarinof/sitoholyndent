@@ -9,6 +9,8 @@ import ScrollTilt from "@/components/motion/ScrollTilt";
 import Reveal from "@/components/motion/Reveal";
 import ScrollRevealText from "@/components/motion/ScrollRevealText";
 import CountUp from "@/components/motion/CountUp";
+import JsonLd from "@/components/JsonLd";
+import { productJsonLd } from "@/lib/jsonld";
 
 const facts = [
   { to: 3, suffix: " sedute", t: "di igiene recuperate al mese dai recall pagano l'abbonamento" },
@@ -25,6 +27,7 @@ const aiQuestions = [
 export default function Home() {
   return (
     <>
+      <JsonLd data={productJsonLd} />
       {/* HERO */}
       <section className="relative overflow-hidden pt-20 sm:pt-32">
         <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[640px] bg-[radial-gradient(60%_60%_at_50%_0%,var(--color-brand-50),transparent)]" />
