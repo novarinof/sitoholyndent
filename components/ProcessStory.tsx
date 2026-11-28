@@ -27,8 +27,7 @@ const steps = [
   {
     label: "Burocrazia",
     title: "Meno carte. Più tempo per i pazienti.",
-    text: "Consensi firmati dal paziente con un codice sul telefono, fatture dei fornitori lette e registrate dall'AI, spese sanitarie pronte per il Sistema TS. La parte noiosa la sbriga Holyndent.",
-    note: "Invio diretto al Sistema TS in arrivo",
+    text: "Consensi firmati dal paziente con un codice sul telefono, fatture dei fornitori lette e registrate dall'AI, spese sanitarie inviate al Sistema TS. La parte noiosa la sbriga Holyndent.",
   },
 ];
 
@@ -283,7 +282,7 @@ function SceneAdmin() {
       t: "Spese sanitarie di novembre",
       d: "148 documenti per il Sistema TS",
       icon: "M4 7h16v12H4zM8 7V5h8v2M4 12h16",
-      ok: "Export pronto",
+      ok: "Inviate",
       key: "t",
     },
   ];

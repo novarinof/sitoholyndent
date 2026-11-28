@@ -57,11 +57,10 @@ export const features: Feature[] = [
       "Preventivi con voci per dente e finanziamento",
       "Firma del preventivo in studio",
       "Preventivo accettato? Diventa piano di trattamento in automatico",
-      "Fatture sanitarie ai pazienti con bollo e numerazione, ed export per il Sistema TS",
+      "Fatture sanitarie ai pazienti con bollo e numerazione, e invio diretto al Sistema TS",
       "Scadenzario: chi deve pagare e da quanti giorni, incasso in un clic",
       "Chiusura di giornata: incassato oggi e da incassare",
     ],
-    soon: ["Invio diretto delle spese sanitarie al Sistema TS (oggi: export pronto da caricare)"],
     icon: "💶",
     screens: [
       { src: "/screens/07-scadenzario-incassi.jpg", alt: "Scadenzario dei pagamenti da incassare" },
