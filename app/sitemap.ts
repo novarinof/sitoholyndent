@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site";
+import { SHOW_PRICING, SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  return [
+  const pages: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/funzionalita`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/prezzi`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
@@ -11,4 +11,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/chi-siamo`, lastModified: now, changeFrequency: "yearly", priority: 0.7 },
     { url: `${SITE_URL}/contatti`, lastModified: now, changeFrequency: "yearly", priority: 0.6 },
   ];
+  return SHOW_PRICING ? pages : pages.filter((p) => !p.url.endsWith("/prezzi"));
 }

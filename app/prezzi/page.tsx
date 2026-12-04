@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { OG_DEFAULTS } from "@/lib/site";
+import { redirect } from "next/navigation";
+import { OG_DEFAULTS, SHOW_PRICING } from "@/lib/site";
 import Container from "@/components/Container";
 import PageHero from "@/components/PageHero";
 import Button from "@/components/Button";
@@ -27,6 +28,9 @@ const steps = [
 
 
 export default function PrezziPage() {
+  // Pagina nascosta per ora: chi apre /prezzi torna alla Home. Vedi SHOW_PRICING in lib/site.ts.
+  if (!SHOW_PRICING) redirect("/");
+
   return (
     <>
       <JsonLd data={productJsonLd} />

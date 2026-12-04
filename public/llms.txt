@@ -1,6 +1,6 @@
 # Holyndent
 
-> Holyndent è il gestionale cloud per studi dentistici italiani, nato con l'AI. Riunisce agenda, cartella clinica con odontogramma, preventivi, fatture e incassi, recall dei pazienti e analisi dello studio in un'unica app web, con prezzi pubblici e AI inclusa nel piano.
+> Holyndent è il gestionale cloud per studi dentistici italiani, nato con l'AI. Riunisce agenda, cartella clinica con odontogramma, preventivi, fatture e incassi, recall dei pazienti e analisi dello studio in un'unica app web, con AI inclusa nel piano.
 
 Holyndent si rivolge a studi dentistici da 1 a 10 operatori in Italia (piano Clinic per più poltrone o più sedi). Funziona nel browser, senza installazioni, con dati in UE e backup. Il passaggio dal gestionale attuale (import dei dati, formazione, avvio) è incluso nell'attivazione.
 
@@ -10,17 +10,14 @@ L'AI di Holyndent prepara il riassunto della visita, che il dentista rilegge e c
 
 - [Home](https://sitoholyndent.vercel.app/): panoramica del prodotto
 - [Funzionalità](https://sitoholyndent.vercel.app/funzionalita): agenda, pazienti e cartella clinica, preventivi e incassi, comunicazione (campagne a tutti, ai pazienti da richiamare o in base ai dati), magazzino e laboratorio, controllo di gestione e AI sui numeri, impostazioni e privacy
-- [Prezzi](https://sitoholyndent.vercel.app/prezzi): piani, attivazione, offerta Founding member, domande frequenti
 - [Cambia gestionale](https://sitoholyndent.vercel.app/cambia-gestionale): come si passa a Holyndent dal gestionale attuale (migrazione inclusa, prova 30 giorni, avvio in 2-3 settimane)
 - [Chi siamo](https://sitoholyndent.vercel.app/chi-siamo): Holyndent è costruito insieme ai dentisti, prendendo il meglio dei gestionali esistenti e i loro feedback. Holyndent è un prodotto di Holyn AI, che progetta e gestisce sistemi di intelligenza artificiale per le aziende italiane.
 - [Richiedi una demo](https://sitoholyndent.vercel.app/contatti) (email: info@holyndent.it, oppure prenota una call: https://calendar.app.google/1DZoMXpcw59vbTDM9)
 
-## Prezzi (IVA esclusa)
+## Prezzi
 
-- Essenziale: 149 €/mese, 129 €/mese con fatturazione annuale. 1-2 poltrone, fino a 4 utenti. Attivazione 690 €.
-- Smart (consigliato): 239 €/mese, 209 €/mese annuale. Fino a 4 poltrone, 10 utenti, AI inclusa, recall e comunicazioni, WhatsApp (300 conversazioni/mese), analisi, magazzino. Attivazione 990 €.
-- Clinic: 399 €/mese, 349 €/mese annuale. 5+ poltrone o più sedi, utenti illimitati, API, account manager. Attivazione 1.490 €.
-- Offerta Founding member per i primi 20 studi (6 già attivati): attivazione al 50% e canone −30% per 24 mesi, in cambio di un caso studio e della disponibilità a fare da referenza.
+- I prezzi si comunicano su richiesta, durante la demo.
+- Offerta Founding member per i primi 20 studi (6 già attivati), in cambio di un caso studio e della disponibilità a fare da referenza.
 - L'attivazione comprende migrazione dati, configurazione, due sessioni di formazione e assistenza il giorno dell'avvio; si paga anche in 3 rate.
 - Assistenza: persone vere che seguono lo studio e ascoltano i feedback; dopo l'avvio ci si risente a 7, 30 e 90 giorni.
 

@@ -1,4 +1,4 @@
-import { SITE_URL, SITE_NAME, SITE_CLAIM, SITE_DESCRIPTION, CONTACT_EMAIL, SOCIALS } from "./site";
+import { SITE_URL, SITE_NAME, SITE_CLAIM, SITE_DESCRIPTION, CONTACT_EMAIL, SOCIALS, SHOW_PRICING } from "./site";
 import { plans } from "./pricing";
 import { faqs } from "./faqs";
 import { features } from "@/components/features";
@@ -54,16 +54,21 @@ export const productJsonLd = {
   audience: { "@type": "BusinessAudience", audienceType: "Studi dentistici da 1 a 10 operatori" },
   publisher: { "@id": `${SITE_URL}/#organization` },
   featureList: features.map((f) => `${f.title}: ${f.short}`),
-  offers: plans.map((p) => ({
-    "@type": "Offer",
-    name: `Piano ${p.name}`,
-    description: `${p.who}. ${p.items.join("; ")}.`,
-    url: `${SITE_URL}/prezzi`,
-    price: p.monthly,
-    priceCurrency: "EUR",
-    priceSpecification: [priceSpec(p.monthly, false), priceSpec(p.annual, true)],
-    eligibleRegion: { "@type": "Country", name: "IT" },
-  })),
+  // Le cifre compaiono nei dati strutturati solo se la pagina Prezzi è visibile.
+  ...(SHOW_PRICING
+    ? {
+        offers: plans.map((p) => ({
+          "@type": "Offer",
+          name: `Piano ${p.name}`,
+          description: `${p.who}. ${p.items.join("; ")}.`,
+          url: `${SITE_URL}/prezzi`,
+          price: p.monthly,
+          priceCurrency: "EUR",
+          priceSpecification: [priceSpec(p.monthly, false), priceSpec(p.annual, true)],
+          eligibleRegion: { "@type": "Country", name: "IT" },
+        })),
+      }
+    : {}),
 };
 
 export const faqPage = (list: { q: string; a: string }[]) => ({

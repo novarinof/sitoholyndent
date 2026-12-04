@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import Logo from "./Logo";
-import { LOGIN_URL } from "@/lib/site";
+import { LOGIN_URL, SHOW_PRICING } from "@/lib/site";
 
 export const navLinks = [
   { href: "/", label: "Home" },
@@ -12,7 +12,7 @@ export const navLinks = [
   { href: "/prezzi", label: "Prezzi" },
   { href: "/cambia-gestionale", label: "Cambia gestionale" },
   { href: "/contatti", label: "Contatti" },
-];
+].filter((l) => SHOW_PRICING || l.href !== "/prezzi");
 
 export default function Header() {
   const pathname = usePathname();
