@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Container from "./Container";
 import Logo from "./Logo";
-import { SOCIALS } from "@/lib/site";
+import { SHOW_PRICING, SOCIALS } from "@/lib/site";
 
 const socialIcons: Record<string, React.ReactNode> = {
   Facebook: <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z" />,
@@ -19,7 +19,7 @@ const columns = [
     title: "Prodotto",
     links: [
       { href: "/funzionalita", label: "Funzionalità" },
-      { href: "/prezzi", label: "Prezzi" },
+      ...(SHOW_PRICING ? [{ href: "/prezzi", label: "Prezzi" }] : []),
       { href: "/cambia-gestionale", label: "Cambia gestionale" },
       { href: "/contatti", label: "Richiedi una demo" },
     ],

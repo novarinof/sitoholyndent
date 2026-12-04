@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { OG_DEFAULTS } from "@/lib/site";
+import { OG_DEFAULTS, SHOW_PRICING } from "@/lib/site";
 import Container from "@/components/Container";
 import Button from "@/components/Button";
 import Reveal from "@/components/motion/Reveal";
@@ -39,7 +39,9 @@ const story = [
 const values = [
   { t: "Semplice, davvero", d: "Se serve un corso per usarlo, lo abbiamo progettato male. Lo staff deve trovarsi a casa dal primo giorno." },
   { t: "AI che aiuta, non che decide", d: "L'AI si occupa di carte e conti. Le decisioni cliniche restano sempre al dentista." },
-  { t: "Prezzi chiari", d: "Prezzi pubblici, senza trattative e senza moduli nascosti da aggiungere dopo." },
+  { t: "Prezzi chiari", d: SHOW_PRICING
+      ? "Prezzi pubblici, senza trattative e senza moduli nascosti da aggiungere dopo."
+      : "Un prezzo chiaro, senza trattative e senza moduli nascosti da aggiungere dopo." },
   { t: "Ti rispondiamo, e ti ascoltiamo", d: "Tanti dentisti ci hanno detto che il loro gestionale non li segue. Da noi parli con persone vere: facciamo noi il passaggio, ti seguiamo anche dopo, e ogni richiesta diventa un miglioramento." },
 ];
 

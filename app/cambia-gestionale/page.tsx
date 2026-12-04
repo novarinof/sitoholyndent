@@ -7,6 +7,7 @@ import HeroIntro from "@/components/motion/HeroIntro";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumb, faqPage } from "@/lib/jsonld";
 import { plans, FOUNDING } from "@/lib/pricing";
+import { SHOW_PRICING } from "@/lib/site";
 import DemoForm from "../contatti/DemoForm";
 
 export const metadata: Metadata = {
@@ -70,7 +71,9 @@ const faqs = [
   },
   {
     q: "Quanto costa il passaggio?",
-    a: `L'attivazione parte da ${minActivation} € una tantum, si paga anche in 3 rate e comprende migrazione, configurazione, due sessioni di formazione e assistenza il giorno dell'avvio. Per i primi ${FOUNDING.total} studi è a metà prezzo.`,
+    a: SHOW_PRICING
+      ? `L'attivazione parte da ${minActivation} € una tantum, si paga anche in 3 rate e comprende migrazione, configurazione, due sessioni di formazione e assistenza il giorno dell'avvio. Per i primi ${FOUNDING.total} studi è a metà prezzo.`
+      : `L'attivazione si paga una volta sola, anche in 3 rate, e comprende migrazione, configurazione, due sessioni di formazione e assistenza il giorno dell'avvio. Per i primi ${FOUNDING.total} studi è a metà prezzo. La cifra esatta te la diamo durante la demo.`,
   },
   {
     q: "Il mio staff dovrà imparare tutto da capo?",

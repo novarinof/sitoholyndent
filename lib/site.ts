@@ -1,9 +1,17 @@
 /** Dati comuni per SEO e dati strutturati. Cambiare SITE_URL quando ci sarà il dominio definitivo. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://sitoholyndent.vercel.app").replace(/\/$/, "");
 export const SITE_NAME = "Holyndent";
+
+/**
+ * Pagina Prezzi visibile sul sito? Per ora è nascosta (Fabio, 4 dicembre 2026).
+ * Con false: niente link a /prezzi (menu, footer, sitemap), /prezzi rimanda alla Home
+ * e le cifre non compaiono altrove (FAQ, dati strutturati). Rimettere true per ripristinarla.
+ * Ricordarsi di ripristinare anche la sezione prezzi in public/llms.txt (vedi git history).
+ */
+export const SHOW_PRICING = false;
 export const SITE_CLAIM = "Il gestionale cloud per studi dentistici nato con l'AI";
 export const SITE_DESCRIPTION =
-  "Holyndent è il gestionale cloud per studi dentistici nato con l'AI: agenda, cartella clinica con odontogramma, preventivi, incassi, recall e analisi in un'unica app, a prezzo pubblico e trasparente.";
+  `Holyndent è il gestionale cloud per studi dentistici nato con l'AI: agenda, cartella clinica con odontogramma, preventivi, incassi, recall e analisi in un'unica app, ${SHOW_PRICING ? "a prezzo pubblico e trasparente" : "con un prezzo chiaro e senza sorprese"}.`;
 
 /** Campi Open Graph da ripetere nelle pagine: Next non li eredita se la pagina definisce openGraph. */
 export const OG_DEFAULTS = {
