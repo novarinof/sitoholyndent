@@ -13,8 +13,8 @@ export const OG_DEFAULTS = {
   images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${SITE_NAME}: ${SITE_CLAIM}` }],
 };
 
-/** Link al gestionale per i clienti: da inserire quando sarà pronto. */
-export const LOGIN_URL = "#";
+/** Link al gestionale per i clienti (tasto "Accedi"). */
+export const LOGIN_URL = "https://app.holyndent.it/";
 
 /** Email a cui arrivano le richieste demo e recapito mostrato sul sito. */
 export const CONTACT_EMAIL = "info@holyndent.it";
