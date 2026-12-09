@@ -1,7 +1,7 @@
 /**
  * Prezzi pubblici (IVA esclusa). Aggiornati dopo la riunione del 9 dicembre 2026:
  * nuovo piano Base (49/69 €, attivazione gratis per i nuovi studi) e fascia alta
- * Enterprise su misura, senza prezzo ("Contattaci"). monthly/annual = null → "Su misura".
+ * Clinic su misura, senza prezzo ("Contattaci"). monthly/annual = null → "Su misura".
  */
 export type Plan = {
   name: string;
@@ -63,7 +63,7 @@ export const plans: Plan[] = [
     cta: { label: "Richiedi una demo", href: "/contatti" },
   },
   {
-    name: "Enterprise",
+    name: "Clinic",
     who: "5+ poltrone, più sedi o ambulatori",
     monthly: null,
     annual: null,

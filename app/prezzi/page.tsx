@@ -13,7 +13,7 @@ import { breadcrumb, faqJsonLd, productJsonLd } from "@/lib/jsonld";
 export const metadata: Metadata = {
   title: "Prezzi del gestionale per studi dentistici",
   description:
-    "Prezzi pubblici di Holyndent: Base da 49 €, Essenziale da 129 € e Smart da 209 € al mese (IVA esclusa), Enterprise su misura. Attivazione gratuita sul piano Base per i nuovi studi.",
+    "Prezzi pubblici di Holyndent: Base da 49 €, Essenziale da 129 € e Smart da 209 € al mese (IVA esclusa), Clinic su misura. Attivazione gratuita sul piano Base per i nuovi studi.",
   alternates: { canonical: "/prezzi" },
   openGraph: { ...OG_DEFAULTS, title: "Prezzi del gestionale per studi dentistici | Holyndent", url: "/prezzi" },
   // Finché SHOW_PRICING è false la pagina si apre solo col link diretto e non va su Google.
