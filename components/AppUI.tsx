@@ -32,8 +32,10 @@ export function AppWindow({
   dataA = "card",
   bare = false,
   subActive = 0,
+  studio = "Studio Demo",
   children,
 }: {
+  studio?: string;
   active: string;
   sub?: string[];
   className?: string;
@@ -58,13 +60,14 @@ export function AppWindow({
             <div className="text-[11px]">
               holyn<b>dent</b>
             </div>
-            <div className="text-[8px] text-white/50">Studio Demo</div>
+            <div className="text-[8px] text-white/50">{studio}</div>
           </div>
         </div>
         <nav className="mt-4 space-y-0.5 text-[10px]">
           {Object.keys(icons).map((k) => (
             <div key={k}>
               <div
+                data-t={`nav-${k}`}
                 className={`flex items-center gap-2 rounded-md px-2 py-1.5 ${
                   k === active && !sub ? `${INDIGO} text-white` : "text-white/75"
                 }`}
@@ -76,6 +79,7 @@ export function AppWindow({
                 sub?.map((x, i) => (
                   <div
                     key={x}
+                    data-t={`sub-${x}`}
                     className={`ml-3 mt-0.5 rounded-md px-2 py-1 text-[9px] ${i === subActive ? `${INDIGO} text-white` : "text-white/65"}`}
                   >
                     {x}

@@ -7,7 +7,7 @@ import { AppWindow, Icon, INDIGO } from "../AppUI";
 const PAZ = ["Lista pazienti", "Percorso pazienti", "Scadenzario"];
 const ANALISI = ["Il mese", "Fatturato", "Pazienti", "Preventivi", "Agenda"];
 
-function Title({ t, s, right }: { t: string; s?: string; right?: React.ReactNode }) {
+export function Title({ t, s, right }: { t: string; s?: string; right?: React.ReactNode }) {
   return (
     <div className="flex items-start gap-2">
       <div>
@@ -19,13 +19,18 @@ function Title({ t, s, right }: { t: string; s?: string; right?: React.ReactNode
   );
 }
 
-function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`rounded-lg border border-black/10 bg-white ${className}`}>{children}</div>;
+export function Card({ children, className = "", t }: { children: React.ReactNode; className?: string; t?: string }) {
+  return (
+    <div data-t={t} className={`rounded-lg border border-black/10 bg-white ${className}`}>
+      {children}
+    </div>
+  );
 }
 
-function Btn({ children, primary = false }: { children: React.ReactNode; primary?: boolean }) {
+export function Btn({ children, primary = false, t }: { children: React.ReactNode; primary?: boolean; t?: string }) {
   return (
     <span
+      data-t={t}
       className={`whitespace-nowrap rounded-md px-2 py-1 text-[10px] font-semibold ${
         primary ? `${INDIGO} text-white` : "border border-black/10 bg-white text-[#1a1f2e]"
       }`}
@@ -35,7 +40,7 @@ function Btn({ children, primary = false }: { children: React.ReactNode; primary
   );
 }
 
-function Pill({ children, tone = "gray" }: { children: React.ReactNode; tone?: "green" | "indigo" | "amber" | "red" | "gray" }) {
+export function Pill({ children, tone = "gray" }: { children: React.ReactNode; tone?: "green" | "indigo" | "amber" | "red" | "gray" }) {
   const t = {
     green: "bg-[#e8f7ee] text-[#16a34a]",
     indigo: "bg-[#eef0ff] text-[#4e40d3]",
@@ -46,7 +51,7 @@ function Pill({ children, tone = "gray" }: { children: React.ReactNode; tone?: "
   return <span className={`inline-block rounded-full px-1.5 py-0.5 text-[9px] font-semibold ${t}`}>{children}</span>;
 }
 
-function Kpi({ l, v, d, tone }: { l: string; v: string; d?: string; tone?: "green" | "red" }) {
+export function Kpi({ l, v, d, tone }: { l: string; v: string; d?: string; tone?: "green" | "red" }) {
   return (
     <Card className="p-2.5">
       <div className="text-[9px] text-black/50">{l}</div>
@@ -56,7 +61,7 @@ function Kpi({ l, v, d, tone }: { l: string; v: string; d?: string; tone?: "gree
   );
 }
 
-function Avatar({ n }: { n: string }) {
+export function Avatar({ n }: { n: string }) {
   const [a, b] = n.split(" ");
   return (
     <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#eef0ff] text-[8px] font-bold text-[#4e40d3]">
@@ -120,7 +125,7 @@ export function DashboardScreen() {
               </div>
             ))}
           </Card>
-          <Card className="p-3 text-[10px]">
+          <Card className="p-3 text-[10px]" t="scorta">
             <div className="text-[11px] font-bold">Sotto scorta</div>
             {[
               ["Guanti nitrile M", "2 conf."],
@@ -571,7 +576,7 @@ export function ConversioniScreen() {
         <Kpi l="Preventivi accettati" v="61%" d="52 su 85" />
         <Kpi l="Valore accettato" v="148.300 €" d="su 241.900 € presentati" />
       </div>
-      <Card className="mt-2 p-3 text-[10px]">
+      <Card className="mt-2 p-3 text-[10px]" t="table">
         <div className="text-[11px] font-bold">Per dentista</div>
         <div className="mt-2 grid grid-cols-[1.4fr_0.7fr_0.8fr_0.7fr_1.6fr] border-b border-black/10 pb-1 text-[8px] font-semibold uppercase tracking-wide text-black/45">
           <span>Dentista</span>
