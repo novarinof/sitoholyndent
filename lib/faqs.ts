@@ -5,7 +5,7 @@ export const faqs = [
   },
   {
     q: "L'AI è a pagamento a parte?",
-    a: "No. Nel piano Smart e Clinic l'AI è inclusa. Riassume la visita (il dentista la rilegge e conferma), legge le fatture dei fornitori, scrive i testi delle campagne e riassume i numeri del mese. Le decisioni cliniche restano al dentista.",
+    a: "No. Nei piani Smart e Clinic l'AI è inclusa. Riassume la visita (il dentista la rilegge e conferma), legge le fatture dei fornitori, scrive i testi delle campagne e riassume i numeri del mese. Le decisioni cliniche restano al dentista.",
   },
   {
     q: "Ci sono costi extra?",
