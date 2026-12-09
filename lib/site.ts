@@ -3,9 +3,10 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://sitoholynd
 export const SITE_NAME = "Holyndent";
 
 /**
- * Pagina Prezzi visibile sul sito? Per ora è nascosta (Fabio, 4 dicembre 2026).
- * Con false: niente link a /prezzi (menu, footer, sitemap), /prezzi rimanda alla Home
- * e le cifre non compaiono altrove (FAQ, dati strutturati). Rimettere true per ripristinarla.
+ * Pagina Prezzi collegata dal sito? Per ora no (Fabio, 9 dicembre 2026).
+ * Con false: /prezzi si apre solo col link diretto (da condividere), in noindex; niente link
+ * a /prezzi (menu, footer, sitemap) e le cifre non compaiono altrove (FAQ, dati strutturati).
+ * Rimettere true per collegarla dal sito.
  * Ricordarsi di ripristinare anche la sezione prezzi in public/llms.txt (vedi git history).
  */
 export const SHOW_PRICING = false;

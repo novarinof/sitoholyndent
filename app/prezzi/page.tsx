@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import { OG_DEFAULTS, SHOW_PRICING } from "@/lib/site";
 import Container from "@/components/Container";
 import PageHero from "@/components/PageHero";
@@ -14,9 +13,11 @@ import { breadcrumb, faqJsonLd, productJsonLd } from "@/lib/jsonld";
 export const metadata: Metadata = {
   title: "Prezzi del gestionale per studi dentistici",
   description:
-    "Prezzi pubblici di Holyndent: Essenziale 149 €, Smart 239 € e Clinic 399 € al mese (IVA esclusa), con AI inclusa. Attivazione e migrazione dal vecchio gestionale in 3 rate.",
+    "Prezzi pubblici di Holyndent: Base da 49 €, Essenziale da 129 € e Smart da 209 € al mese (IVA esclusa), Enterprise su misura. Attivazione gratuita sul piano Base per i nuovi studi.",
   alternates: { canonical: "/prezzi" },
   openGraph: { ...OG_DEFAULTS, title: "Prezzi del gestionale per studi dentistici | Holyndent", url: "/prezzi" },
+  // Finché SHOW_PRICING è false la pagina si apre solo col link diretto e non va su Google.
+  ...(SHOW_PRICING ? {} : { robots: { index: false, follow: false } }),
 };
 
 const steps = [
@@ -28,9 +29,7 @@ const steps = [
 
 
 export default function PrezziPage() {
-  // Pagina nascosta per ora: chi apre /prezzi torna alla Home. Vedi SHOW_PRICING in lib/site.ts.
-  if (!SHOW_PRICING) redirect("/");
-
+  // Con SHOW_PRICING false la pagina funziona col link diretto ma non è collegata dal sito. Vedi lib/site.ts.
   return (
     <>
       <JsonLd data={productJsonLd} />
@@ -38,8 +37,8 @@ export default function PrezziPage() {
       <JsonLd data={breadcrumb("Prezzi", "/prezzi")} />
       <PageHero
         eyebrow="Prezzi"
-        title="Prezzi pubblici. Nessuna trattativa."
-        subtitle="Tre piani chiari, con l'AI inclusa e non come modulo a parte. Tre sedute di igiene recuperate al mese dai recall pagano l'abbonamento."
+        title="Prezzi chiari. Nessuna sorpresa."
+        subtitle="Quattro piani chiari, dal primo gestionale allo studio con più sedi. Nel piano Smart l'AI è inclusa, non è un modulo a parte."
       />
 
       <Container className="pb-16">

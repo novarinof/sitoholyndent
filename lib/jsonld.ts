@@ -57,7 +57,7 @@ export const productJsonLd = {
   // Le cifre compaiono nei dati strutturati solo se la pagina Prezzi è visibile.
   ...(SHOW_PRICING
     ? {
-        offers: plans.map((p) => ({
+        offers: plans.flatMap((p) => p.monthly === null || p.annual === null ? [] : [{
           "@type": "Offer",
           name: `Piano ${p.name}`,
           description: `${p.who}. ${p.items.join("; ")}.`,
@@ -66,7 +66,7 @@ export const productJsonLd = {
           priceCurrency: "EUR",
           priceSpecification: [priceSpec(p.monthly, false), priceSpec(p.annual, true)],
           eligibleRegion: { "@type": "Country", name: "IT" },
-        })),
+        }]),
       }
     : {}),
 };

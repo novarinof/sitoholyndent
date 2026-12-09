@@ -26,13 +26,13 @@ export default function PricingPlans() {
               }`}
             >
               {o.l}
-              {o.v && <span className="ml-1.5 text-xs opacity-70">risparmi ~13%</span>}
+              {o.v && <span className="ml-1.5 text-xs opacity-70">conviene</span>}
             </button>
           ))}
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
         {plans.map((p) => (
           <div
             key={p.name}
@@ -45,15 +45,28 @@ export default function PricingPlans() {
               )}
             </div>
             <p className={`mt-2 ${p.highlight ? "text-white/70" : "text-muted"}`}>{p.who}</p>
-            <div className="mt-8 flex items-baseline gap-1">
-              <span className="text-5xl font-bold tracking-[-0.03em] tabular-nums">
-                {annual ? p.annual : p.monthly} €
-              </span>
-              <span className={p.highlight ? "text-white/60" : "text-muted"}>/mese</span>
-            </div>
-            <p className={`mt-2 text-sm ${p.highlight ? "text-white/60" : "text-muted"}`}>
-              IVA esclusa{annual ? ", con fatturazione annuale" : ""}
-            </p>
+            {p.monthly !== null && p.annual !== null ? (
+              <>
+                <div className="mt-8 flex items-baseline gap-1">
+                  <span className="whitespace-nowrap text-4xl font-bold tracking-[-0.03em] tabular-nums xl:text-5xl">
+                    {annual ? p.annual : p.monthly} €
+                  </span>
+                  <span className={p.highlight ? "text-white/60" : "text-muted"}>/mese</span>
+                </div>
+                <p className={`mt-2 text-sm ${p.highlight ? "text-white/60" : "text-muted"}`}>
+                  IVA esclusa{annual ? ", con fatturazione annuale" : ""}
+                </p>
+              </>
+            ) : (
+              <>
+                <div className="mt-8 flex items-baseline gap-1">
+                  <span className="text-4xl font-bold tracking-[-0.03em]">Su misura</span>
+                </div>
+                <p className={`mt-2 text-sm ${p.highlight ? "text-white/60" : "text-muted"}`}>
+                  Prezzo in base alle esigenze dello studio
+                </p>
+              </>
+            )}
             <ul className="mt-8 flex-1 space-y-3">
               {p.items.map((i) => (
                 <li key={i} className="flex gap-3">
@@ -65,11 +78,18 @@ export default function PricingPlans() {
             <div
               className={`mt-8 rounded-2xl p-4 text-sm ${p.highlight ? "bg-white/5 text-white/80" : "bg-white text-muted"}`}
             >
-              Attivazione e migrazione: <strong className={p.highlight ? "text-white" : "text-ink"}>{p.activation} €</strong>{" "}
-              una tantum, anche in 3 rate
+              {p.activation ? (
+                <>
+                  Attivazione e migrazione:{" "}
+                  <strong className={p.highlight ? "text-white" : "text-ink"}>{p.activation} €</strong> una tantum,
+                  anche in 3 rate
+                </>
+              ) : (
+                <strong className={p.highlight ? "text-white" : "text-ink"}>{p.activationNote}</strong>
+              )}
             </div>
-            <Button href="/contatti" variant={p.highlight ? "primary" : "dark"} className="mt-6 w-full">
-              Richiedi una demo
+            <Button href={p.cta.href} variant={p.highlight ? "primary" : "dark"} className="mt-6 w-full">
+              {p.cta.label}
             </Button>
           </div>
         ))}
