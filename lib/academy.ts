@@ -173,6 +173,24 @@ export const videos: Video[] = [
     ],
   },
 
+  {
+    slug: "cartella-parodontale",
+    title: "La cartella parodontale",
+    summary: "Sondaggio dente per dente, sanguinamento e placca con un clic, e il confronto tra una rilevazione e l'altra.",
+    category: "Pazienti e visite",
+    keywords: ["parodontale", "cartella parodontale", "sondaggio", "tasche", "sanguinamento", "placca", "mobilità", "forcazioni", "parodontologia", "rilevazione", "igiene", "paro"],
+    steps: [
+      { screen: "paro", s: 0, target: "clin-Cartelle", click: true, caption: "Nella scheda del paziente apri Clinica → Cartelle." },
+      { screen: "paro", s: 1, target: "new", click: true, caption: "In Parodontale clicca Nuova rilevazione." },
+      { screen: "paro", s: 2, target: "upper", caption: "Inserisci la profondità di sondaggio dente per dente. Le tasche profonde si colorano da sole.", dur: 5600 },
+      { screen: "paro", s: 3, target: "bop", caption: "Segna sanguinamento e placca cliccando sui punti." },
+      { screen: "paro", s: 4, target: "lower", caption: "Completa l'arcata inferiore e indica mobilità e forcazioni dove servono." },
+      { screen: "paro", s: 5, target: "summary", caption: "Il riepilogo mostra le percentuali di sanguinamento e placca e quante sono le tasche profonde." },
+      { screen: "paro", s: 6, target: "save", click: true, caption: "Salva la rilevazione." },
+      { screen: "paro", s: 7, target: "compare", caption: "Alla visita successiva confronti le rilevazioni e vedi subito se la situazione migliora." },
+    ],
+  },
+
   /* ---------------- Preventivi e incassi ---------------- */
   {
     slug: "fare-un-preventivo",

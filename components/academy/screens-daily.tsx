@@ -201,12 +201,28 @@ export function PatientTabs({ active }: { active: string }) {
   );
 }
 
-export function Patient({ tab, children, overlay, alerts = true, head }: { tab: string; children: React.ReactNode; overlay?: React.ReactNode; alerts?: boolean; head?: React.ReactNode }) {
+export function Patient({
+  tab,
+  children,
+  overlay,
+  alerts = true,
+  head,
+  medical,
+}: {
+  tab: string;
+  children: React.ReactNode;
+  overlay?: React.ReactNode;
+  alerts?: boolean;
+  head?: React.ReactNode;
+  /** Riquadro con i dati medici al posto degli avvisi standard. */
+  medical?: React.ReactNode;
+}) {
   return (
     <Shell active="Pazienti" sub={PAZ} overlay={overlay}>
       <div className="text-[9px] text-black/45">← Pazienti</div>
       <div className="mt-1.5">{head ?? <PatientHead />}</div>
-      {alerts && (
+      {medical}
+      {!medical && alerts && (
         <div data-t="alerts" className="mt-2 flex w-fit flex-wrap gap-1.5 text-[9px]">
           <Pill tone="red">Allergia: penicillina</Pill>
           <Pill tone="gray">ASA I</Pill>
@@ -621,4 +637,4 @@ function ConsensiScreen({ s }: P) {
   );
 }
 
-export { AppuntamentoScreen, PazienteScreen, VisitaScreen, ConsensiScreen, PatientHead };
+export { AppuntamentoScreen, PazienteScreen, VisitaScreen, ConsensiScreen, PatientHead, UPPER, LOWER };
