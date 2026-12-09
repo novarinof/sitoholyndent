@@ -21,6 +21,7 @@ const columns = [
       { href: "/funzionalita", label: "Funzionalità" },
       ...(SHOW_PRICING ? [{ href: "/prezzi", label: "Prezzi" }] : []),
       { href: "/cambia-gestionale", label: "Cambia gestionale" },
+      { href: "/academy", label: "Academy (clienti)" },
       { href: "/contatti", label: "Richiedi una demo" },
     ],
   },

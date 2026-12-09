@@ -88,3 +88,105 @@ body {
   background-clip: text;
   color: transparent;
 }
+
+/* Academy: video animati */
+.academy-fade {
+  animation: academy-fade 0.45s ease both;
+}
+@keyframes academy-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.995);
+  }
+}
+.academy-hl {
+  animation: academy-hl 1.6s ease-in-out infinite;
+}
+@keyframes academy-hl {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(221, 220, 0, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(221, 220, 0, 0);
+  }
+}
+.academy-click {
+  animation: academy-click 0.6s ease-out both;
+}
+@keyframes academy-click {
+  from {
+    transform: scale(0.3);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .academy-fade,
+  .academy-hl,
+  .academy-click {
+    animation: none;
+  }
+}
+
+/* Academy: video "Perché Holyndent" (motion graphics) */
+.pm-up {
+  animation: pm-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.pm-pop {
+  animation: pm-pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.pm-strike {
+  transform: scaleX(0);
+  animation: pm-strike 0.45s ease-out both;
+}
+.pm-float {
+  animation:
+    pm-up 0.8s ease both,
+    pm-float 4s ease-in-out 0.8s infinite alternate;
+}
+.pm-spin {
+  animation: pm-spin 6s linear infinite;
+}
+@keyframes pm-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes pm-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes pm-strike {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes pm-float {
+  to {
+    translate: 0 -10px;
+  }
+}
+@keyframes pm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pm-up,
+  .pm-pop,
+  .pm-float,
+  .pm-spin {
+    animation: none;
+  }
+  .pm-strike {
+    animation: none;
+    transform: none;
+  }
+}
