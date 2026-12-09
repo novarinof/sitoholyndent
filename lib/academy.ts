@@ -190,39 +190,6 @@ export const videos: Video[] = [
       { screen: "paro", s: 7, target: "compare", caption: "Alla visita successiva confronti le rilevazioni e vedi subito se la situazione migliora." },
     ],
   },
-  {
-    slug: "dati-medici-e-anamnesi",
-    title: "Dati medici e anamnesi del paziente",
-    summary: "Classe ASA, allergie, farmaci da non usare e profilassi sempre in vista, più il questionario di anamnesi compilato in studio.",
-    category: "Pazienti e visite",
-    keywords: ["anamnesi", "parte medica", "dati medici", "asa", "allergie", "farmaci", "da non usare", "profilassi", "rischio carie", "rischio parodontale", "questionario", "pediatrico", "urgenze"],
-    steps: [
-      { screen: "medica", s: 0, target: "edit-med", click: true, caption: "Sotto il nome del paziente trovi i dati medici. Clicca Inserisci ASA e farmaci." },
-      { screen: "medica", s: 1, target: "asa", caption: "Scegli la classe ASA e, se serve, aggiungi una nota." },
-      { screen: "medica", s: 2, target: "allergie", caption: "Indica le allergie del paziente." },
-      { screen: "medica", s: 3, target: "rischio", caption: "Aggiungi i farmaci o i materiali da non usare e il rischio di carie e parodontale." },
-      { screen: "medica", s: 4, target: "save", click: true, caption: "Se serve la profilassi antibiotica, attivala. Poi salva." },
-      { screen: "medica", s: 5, target: "strip", caption: "Ora questi avvisi sono in alto in tutte le schede del paziente, per tutto lo staff." },
-      { screen: "medica", s: 6, target: "compila", click: true, caption: "In Documenti → Anamnesi scegli il questionario: adulto, pediatrico o per le urgenze." },
-      { screen: "medica", s: 7, caption: "Puoi compilarlo insieme al paziente in studio, oppure mandargli il link da compilare a casa.", dur: 5600 },
-      { screen: "medica", s: 8, target: "result", caption: "Le risposte restano nella scheda. Holyndent ti ricorda quando è il momento di aggiornarle." },
-    ],
-  },
-  {
-    slug: "ricette-e-certificati",
-    title: "Ricette e certificati",
-    summary: "Ricette, attestati di presenza e certificati con i dati del paziente già compilati, pronti da stampare.",
-    category: "Pazienti e visite",
-    keywords: ["ricetta", "ricette", "certificato", "attestato di presenza", "farmaci", "nrbe", "ricetta bianca elettronica", "stampa", "documenti", "parte medica"],
-    steps: [
-      { screen: "ricette", s: 0, target: "new", click: true, caption: "Nella scheda del paziente, in Ricette e certificati, clicca Nuovo documento." },
-      { screen: "ricette", s: 1, target: "tipo", caption: "Scegli cosa preparare: ricetta, attestato di presenza o certificato. La prima volta indica la tua iscrizione all'albo." },
-      { screen: "ricette", s: 2, target: "farmaco", caption: "Per una ricetta aggiungi il farmaco e come prenderlo." },
-      { screen: "ricette", s: 3, target: "nrbe", caption: "Aggiungi note e, se usi la ricetta bianca elettronica, il codice NRBE." },
-      { screen: "ricette", s: 4, target: "emit", click: true, caption: "Clicca Emetti e stampa." },
-      { screen: "ricette", s: 5, target: "list", caption: "Il documento resta nella scheda del paziente, pronto da ristampare quando serve." },
-    ],
-  },
 
   /* ---------------- Preventivi e incassi ---------------- */
   {

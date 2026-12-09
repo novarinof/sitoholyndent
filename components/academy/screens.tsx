@@ -2,7 +2,7 @@
 
 import { ListinoScreen, PromemoriaScreen, SetupScreen, TeamScreen, type P } from "./screens-setup";
 import { AppuntamentoScreen, ConsensiScreen, PazienteScreen, VisitaScreen } from "./screens-daily";
-import { MedicaScreen, ParoScreen, RicetteScreen } from "./screens-clinica";
+import { ParoScreen } from "./screens-clinica";
 import { PromoCarta, PromoSegreteria, PromoTempo } from "./promo";
 import { AnalisiScreen, CampagnaScreen, IncassoScreen, MagazzinoScreen, PreventivoScreen } from "./screens-office";
 
@@ -17,8 +17,6 @@ export const ACADEMY_SCREENS: Record<string, (p: P) => React.ReactElement> = {
   visita: VisitaScreen,
   consensi: ConsensiScreen,
   paro: ParoScreen,
-  medica: MedicaScreen,
-  ricette: RicetteScreen,
   preventivo: PreventivoScreen,
   incasso: IncassoScreen,
   campagna: CampagnaScreen,
