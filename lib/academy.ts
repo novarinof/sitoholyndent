@@ -1,12 +1,20 @@
 /**
- * Video dell'Academy: brevi guide animate alle funzioni principali del gestionale.
- * Le schermate sono ridisegnate con dati di esempio (nessun dato reale).
- * Ogni passo mostra una schermata (screen + stato s), sposta il cursore sull'elemento
- * con data-t={target} e, se click è true, simula un clic.
+ * Video dell'Academy: brevi guide alle funzioni principali del gestionale.
+ * Le guide usano screenshot veri del gestionale (studio di prova, nomi e dati sostituiti
+ * con dati finti prima dello scatto). Ogni passo mostra uno screenshot (img), porta il
+ * cursore sul punto indicato (at) e, se click è true, simula un clic.
+ * I video promo usano invece schermate ridisegnate (screen + stato s, target = data-t).
  */
 
 export type Step = {
-  screen: string;
+  /** Schermata ridisegnata (solo video promo). */
+  screen?: string;
+  /** Screenshot reale del gestionale (1532x784), in /public/academy/. */
+  img?: string;
+  /** Punto indicato dal cursore, in pixel dello screenshot. */
+  at?: [number, number];
+  /** Ingrandimento verso il punto indicato (1 = schermata intera). */
+  zoom?: number;
   s?: number;
   target?: string;
   click?: boolean;
@@ -51,12 +59,15 @@ export const videos: Video[] = [
     start: 1,
     keywords: ["primo accesso", "impostazioni", "dati studio", "logo", "orari", "apertura", "poltrone", "sale", "riunito", "configurazione", "setup", "importa dati", "vecchio gestionale"],
     steps: [
-      { screen: "setup", s: 0, target: "nav-Impostazioni", click: true, caption: "Apri Impostazioni. Si parte da Studio → Anagrafica e orari." },
-      { screen: "setup", s: 1, target: "field-nome", caption: "Scrivi nome dello studio, titolare, indirizzo e contatti: compariranno su preventivi e fatture." },
-      { screen: "setup", s: 2, target: "logo", click: true, caption: "Carica il logo dello studio: lo ritrovi su preventivi, fatture e stampe." },
-      { screen: "setup", s: 3, target: "orari", caption: "Imposta giorni e orari di apertura e da che ora a che ora mostrare l'agenda." },
-      { screen: "setup", s: 4, target: "add-poltrona", click: true, caption: "In Sale e poltrone aggiungi le poltrone. Scegli tu se chiamarle poltrona, sala o riunito." },
-      { screen: "setup", s: 5, target: "done", caption: "Hai già un gestionale? Pazienti, appuntamenti e storico li importa il team Holyndent per te." },
+      { img: "/academy/configura-lo-studio/01-home.webp", at: [84, 368], click: true, caption: "Dalla Home apri Impostazioni: la prima voce è Studio." },
+      { img: "/academy/configura-lo-studio/02-anagrafica.webp", at: [878, 394], caption: "In Anagrafica scrivi nome dello studio, titolare e indirizzo: compaiono su moduli, preventivi e fatture." },
+      { img: "/academy/configura-lo-studio/02-anagrafica.webp", at: [941, 744], click: true, caption: "Appena cambi qualcosa compare «Modifiche non salvate»: clicca Salva." },
+      { img: "/academy/configura-lo-studio/03-contatti.webp", at: [335, 493], caption: "Più sotto inserisci telefono, email e carica il logo: lo ritrovi sulla stampa dei preventivi." },
+      { img: "/academy/configura-lo-studio/04-orari.webp", at: [446, 262], caption: "In Preferenze scegli i giorni di apertura e gli orari della griglia dell'agenda." },
+      { img: "/academy/configura-lo-studio/02-anagrafica.webp", at: [446, 127], click: true, caption: "Poi apri Sale e poltrone." },
+      { img: "/academy/configura-lo-studio/05-sale.webp", at: [720, 341], caption: "Scrivi il nome della poltrona e scegli un colore. Puoi chiamarle poltrona, sala o riunito." },
+      { img: "/academy/configura-lo-studio/06-poltrona.webp", at: [1435, 341], click: true, caption: "Clicca Aggiungi: la poltrona compare in agenda e negli appuntamenti." },
+      { img: "/academy/configura-lo-studio/07-checklist.webp", at: [460, 463], zoom: 1.2, caption: "In Home la lista «Configura lo studio» ti dice cosa manca. L'import dei dati lo fa il team Holyndent." },
     ],
   },
   {
@@ -67,12 +78,13 @@ export const videos: Video[] = [
     start: 2,
     keywords: ["staff", "team", "collaboratori", "dentista", "igienista", "segreteria", "assistente", "aso", "ruoli", "permessi", "account", "utenti", "password", "colore agenda", "nuovo membro"],
     steps: [
-      { screen: "team", s: 0, target: "nav-Impostazioni", click: true, caption: "Vai in Impostazioni → Persone → Staff." },
-      { screen: "team", s: 1, target: "invite", click: true, caption: "Clicca su Nuovo membro." },
-      { screen: "team", s: 2, target: "field-email", caption: "Scrivi nome completo, email e una password iniziale: la persona la userà per il primo accesso." },
-      { screen: "team", s: 3, target: "perms", caption: "Scegli il ruolo (titolare, dentista, igienista, assistente o segreteria) e le aree di cui si occupa." },
-      { screen: "team", s: 4, target: "send", click: true, caption: "Scegli il colore con cui comparirà in agenda e crea l'account." },
-      { screen: "team", s: 5, target: "row-new", caption: "Fatto. Ognuno vede solo quello che serve al suo ruolo." },
+      { img: "/academy/aggiungi-il-team/01-persone.webp", at: [416, 127], click: true, caption: "Vai in Impostazioni → Persone e apri Staff e permessi." },
+      { img: "/academy/aggiungi-il-team/02-staff.webp", at: [1418, 254], click: true, caption: "Qui vedi chi lavora nello studio, con ruolo e aree. Clicca Nuovo membro." },
+      { img: "/academy/aggiungi-il-team/03-form.webp", at: [582, 358], caption: "Scrivi nome completo ed email. La password iniziale è provvisoria: al primo accesso la persona ne sceglie una sua." },
+      { img: "/academy/aggiungi-il-team/03-form.webp", at: [1175, 414], caption: "Scegli il ruolo: titolare, dentista, igienista, assistente o segreteria. I permessi partono da quelli tipici del ruolo." },
+      { img: "/academy/aggiungi-il-team/03-form.webp", at: [388, 545], caption: "Seleziona le macro aree di cui si occupa e il colore con cui comparirà in calendario." },
+      { img: "/academy/aggiungi-il-team/03-form.webp", at: [1416, 666], click: true, caption: "Clicca Crea account." },
+      { img: "/academy/aggiungi-il-team/02-staff.webp", at: [1437, 308], caption: "Ogni persona entra con la sua email e vede solo quello che serve al suo ruolo. I permessi si cambiano con la matita." },
     ],
   },
   {
@@ -83,12 +95,15 @@ export const videos: Video[] = [
     start: 3,
     keywords: ["prestazioni", "listino", "prezzi", "tariffe", "durata", "convenzioni", "conservativa", "igiene", "implantologia", "ortodonzia", "endodonzia"],
     steps: [
-      { screen: "listino", s: 0, target: "sub-Clinica e listino", click: true, caption: "In Impostazioni apri Clinica e listino → Trattamenti: le prestazioni sono divise per macro area." },
-      { screen: "listino", s: 1, target: "row-igiene", click: true, caption: "Clicca una prestazione per cambiarne prezzo e durata." },
-      { screen: "listino", s: 2, target: "save", click: true, caption: "La durata serve all'agenda: quando fissi un appuntamento, lo spazio è già della misura giusta." },
-      { screen: "listino", s: 3, target: "new", click: true, caption: "Manca qualcosa? Aggiungila con Nuovo." },
-      { screen: "listino", s: 4, target: "row-new", caption: "Eccola nel listino, pronta da usare in preventivi e appuntamenti." },
-      { screen: "listino", s: 5, target: "tab-Listino prezzi", click: true, caption: "In Listino prezzi crei listini diversi, per esempio per una convenzione, e li aggiorni in percentuale." },
+      { img: "/academy/prestazioni-e-listino/01-prestazioni.webp", at: [330, 383], caption: "In Impostazioni → Clinica e listino trovi le prestazioni divise per macro area." },
+      { img: "/academy/prestazioni-e-listino/01-prestazioni.webp", at: [960, 399], click: true, caption: "Apri una macro area per vedere le sue prestazioni." },
+      { img: "/academy/prestazioni-e-listino/02-igiene.webp", at: [1362, 436], caption: "Ogni prestazione ha un codice e una durata." },
+      { img: "/academy/prestazioni-e-listino/02-igiene.webp", at: [1426, 436], click: true, caption: "Clicca la matita per modificarla." },
+      { img: "/academy/prestazioni-e-listino/03-modifica.webp", at: [1175, 436], caption: "Cambia durata, macro area e regime IVA. La durata serve all'agenda: l'appuntamento è già della misura giusta." },
+      { img: "/academy/prestazioni-e-listino/02-igiene.webp", at: [1444, 330], click: true, caption: "Manca qualcosa? Aggiungila con Nuovo." },
+      { img: "/academy/prestazioni-e-listino/01-prestazioni.webp", at: [423, 127], click: true, caption: "I prezzi si impostano in Listino e convenzioni." },
+      { img: "/academy/prestazioni-e-listino/04-listino.webp", at: [1428, 460], caption: "Scrivi il prezzo accanto a ogni prestazione." },
+      { img: "/academy/prestazioni-e-listino/04-listino.webp", at: [1131, 256], caption: "Con Nuovo crei listini diversi, per esempio per una convenzione. Con Adegua % li aggiorni tutti in un colpo." },
     ],
   },
   {
@@ -99,12 +114,15 @@ export const videos: Video[] = [
     start: 4,
     keywords: ["promemoria", "whatsapp", "conferma appuntamento", "sms", "email", "automatiche", "messaggi", "disdette", "assenze", "fascia oraria"],
     steps: [
-      { screen: "promemoria", s: 0, target: "canale", caption: "In Impostazioni → Comunicazioni scegli da dove partono i messaggi: email, WhatsApp Business o SMS." },
-      { screen: "promemoria", s: 1, target: "toggle", click: true, caption: "Poi in Comunicazioni → Automatiche attiva il flusso «Conferma appuntamento»." },
-      { screen: "promemoria", s: 2, target: "steps", caption: "Promemoria 3 giorni prima e sollecito il giorno prima, solo a chi non ha ancora confermato." },
-      { screen: "promemoria", s: 3, target: "msg", caption: "I testi sono già pronti. Puoi cambiarli: nome, data e ora si inseriscono da soli." },
-      { screen: "promemoria", s: 4, target: "fascia", caption: "Scegli la fascia oraria: i messaggi partono solo negli orari che decidi tu." },
-      { screen: "promemoria", s: 5, target: "phone", caption: "Il paziente conferma dal link, oppure chiede di spostare. La risposta arriva in agenda." },
+      { img: "/academy/promemoria-whatsapp/01-canali.webp", at: [404, 258], caption: "In Impostazioni → Comunicazioni vedi da dove partono promemoria e conferme: email, WhatsApp o SMS." },
+      { img: "/academy/promemoria-whatsapp/01-canali.webp", at: [1003, 517], caption: "Per i WhatsApp automatici serve WhatsApp Business Cloud API di Meta. Senza, li mandi a mano con un clic." },
+      { img: "/academy/promemoria-whatsapp/01-canali.webp", at: [600, 365], click: true, caption: "I testi si cambiano in Comunicazioni → Automatiche." },
+      { img: "/academy/promemoria-whatsapp/02-automatiche.webp", at: [403, 591], caption: "Il flusso è già pronto: promemoria 3 giorni prima, sollecito il giorno prima solo a chi non ha confermato." },
+      { img: "/academy/promemoria-whatsapp/02-automatiche.webp", at: [454, 368], caption: "Puoi lasciare al paziente anche i pulsanti «Non posso venire» e «Vorrei spostarlo»." },
+      { img: "/academy/promemoria-whatsapp/02-automatiche.webp", at: [1424, 595], click: true, caption: "Clicca la matita per modificare un passo." },
+      { img: "/academy/promemoria-whatsapp/03-passo.webp", at: [869, 294], caption: "Scegli quando inviarlo e a chi: a tutti o solo a chi non ha ancora confermato." },
+      { img: "/academy/promemoria-whatsapp/03-passo.webp", at: [765, 680], caption: "Il testo è pronto. Nome, data e ora si inseriscono da soli con le variabili tra parentesi." },
+      { img: "/academy/promemoria-whatsapp/02-automatiche.webp", at: [1390, 595], click: true, caption: "Attiva il passo con l'interruttore. Quando il paziente conferma dal link, in agenda lo vedi subito." },
     ],
   },
 
@@ -116,12 +134,16 @@ export const videos: Video[] = [
     category: "Agenda",
     keywords: ["agenda", "appuntamento", "calendario", "prenotazione", "poltrona", "nuovo appuntamento", "conferma", "orario", "spostare"],
     steps: [
-      { screen: "appuntamento", s: 0, target: "slot", click: true, caption: "In Calendario clicca uno spazio libero nella colonna del dentista." },
-      { screen: "appuntamento", s: 1, target: "field-paziente", caption: "Scrivi le prime lettere del paziente e sceglilo dalla lista." },
-      { screen: "appuntamento", s: 2, target: "field-prestazione", caption: "Scegli tipo di visita, durata e poltrona. La nota per la segreteria la vede tutto lo staff." },
-      { screen: "appuntamento", s: 3, target: "save", click: true, caption: "Crea l'appuntamento: il promemoria al paziente partirà da solo." },
-      { screen: "appuntamento", s: 4, target: "appt", caption: "L'appuntamento è in agenda, in attesa di conferma." },
-      { screen: "appuntamento", s: 5, target: "appt", caption: "Quando il paziente conferma dal link, diventa verde. Nessuna telefonata." },
+      { img: "/academy/fissare-un-appuntamento/01-agenda.webp", at: [738, 548], click: true, caption: "In Calendario clicca uno spazio libero nella colonna del dentista." },
+      { img: "/academy/fissare-un-appuntamento/02-nuovo.webp", at: [694, 131], caption: "Data, ora e dentista sono già compilati. Scrivi cognome, nome, telefono o codice fiscale del paziente." },
+      { img: "/academy/fissare-un-appuntamento/03-cerca.webp", at: [600, 207], click: true, caption: "Scegli il paziente dalla lista." },
+      { img: "/academy/fissare-un-appuntamento/04-prestazione.webp", at: [383, 238], click: true, caption: "Compaiono le prestazioni da eseguire dei suoi preventivi: spunta quella da fare." },
+      { img: "/academy/fissare-un-appuntamento/04-prestazione.webp", at: [436, 579], caption: "La durata si calcola dalle prestazioni scelte. Puoi cambiarla con un clic." },
+      { img: "/academy/fissare-un-appuntamento/05-nota.webp", at: [954, 188], caption: "Vedi subito gli orari liberi di ogni dentista, anche per spostare l'appuntamento." },
+      { img: "/academy/fissare-un-appuntamento/05-nota.webp", at: [694, 540], caption: "Scrivi la nota per la segreteria: la vede tutto lo staff." },
+      { img: "/academy/fissare-un-appuntamento/05-nota.webp", at: [965, 642], click: true, caption: "Clicca Crea appuntamento." },
+      { img: "/academy/fissare-un-appuntamento/06-riepilogo.webp", at: [1293, 348], caption: "Ogni appuntamento ha il suo riepilogo: resta «Da confermare» finché il paziente non risponde al promemoria." },
+      { img: "/academy/fissare-un-appuntamento/06-riepilogo.webp", at: [984, 28], caption: "Oppure mandi la conferma su WhatsApp con un clic." },
     ],
   },
 

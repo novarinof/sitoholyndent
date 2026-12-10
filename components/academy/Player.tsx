@@ -6,15 +6,18 @@ import { ACADEMY_SCREENS } from "./screens";
 
 const W = 760;
 const H = 475;
+/** Dimensioni degli screenshot reali del gestionale. */
+const RW = 1532;
+const RH = 784;
 /** Quando il cursore arriva sull'elemento e (se previsto) fa clic, in millisecondi dall'inizio del passo. */
 const ARRIVE = 1000;
 const CLICK = 1250;
 
 type Rect = { x: number; y: number; w: number; h: number };
 
-function Cursor() {
+function Cursor({ big = false }: { big?: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" className="h-[22px] w-[22px] drop-shadow-[0_2px_3px_rgba(0,0,0,0.35)]" aria-hidden>
+    <svg viewBox="0 0 24 24" className={`${big ? "h-[40px] w-[40px]" : "h-[22px] w-[22px]"} drop-shadow-[0_2px_3px_rgba(0,0,0,0.35)]`} aria-hidden>
       <path d="M5 3l14 8-6.2 1.6L10 19z" fill="#121828" stroke="white" strokeWidth="1.5" strokeLinejoin="round" />
     </svg>
   );
@@ -27,6 +30,9 @@ function Cursor() {
 export default function Player({ video, chapters = true }: { video: Video; chapters?: boolean }) {
   const steps = video.steps;
   const promo = video.kind === "promo";
+  const real = Boolean(steps[0].img);
+  const CW = real ? RW : W;
+  const CH = real ? RH : H;
   const total = videoDuration(video);
   const [i, setI] = useState(0);
   const [t, setT] = useState(0); // ms trascorsi nel passo
@@ -49,16 +55,22 @@ export default function Player({ video, chapters = true }: { video: Video; chapt
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const update = () => setScale(el.clientWidth / W);
+    const update = () => setScale(el.clientWidth / CW);
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [CW]);
 
   // Trova l'elemento da indicare nella schermata.
   const measure = useCallback(() => {
     const c = canvas.current;
+    if (real) {
+      if (!step.at) return setRect(null);
+      const [x, y] = step.at;
+      const r = 26;
+      return setRect((prev) => (prev && prev.x === x - r && prev.y === y - r ? prev : { x: x - r, y: y - r, w: r * 2, h: r * 2 }));
+    }
     if (!c || !scale || !step.target) return setRect(null);
     const el = c.querySelector<HTMLElement>(`[data-t="${CSS.escape(step.target)}"]`);
     if (!el) return setRect(null);
@@ -66,7 +78,7 @@ export default function Player({ video, chapters = true }: { video: Video; chapt
     const b = el.getBoundingClientRect();
     const r = { x: (b.left - a.left) / scale, y: (b.top - a.top) / scale, w: b.width / scale, h: b.height / scale };
     setRect((prev) => (prev && Math.abs(prev.x - r.x) < 0.5 && Math.abs(prev.y - r.y) < 0.5 && Math.abs(prev.w - r.w) < 0.5 && Math.abs(prev.h - r.h) < 0.5 ? prev : r));
-  }, [scale, step.target]);
+  }, [scale, step.target, step.at, real]);
 
   useLayoutEffect(() => {
     measure();
@@ -116,12 +128,24 @@ export default function Player({ video, chapters = true }: { video: Video; chapt
   };
   const toggle = () => (playing ? setPlaying(false) : play());
 
-  const Screen = ACADEMY_SCREENS[step.screen];
+  const Screen = step.screen ? ACADEMY_SCREENS[step.screen] : undefined;
   const arrived = t >= ARRIVE || reduced;
   const clicking = step.click && t >= CLICK && t < CLICK + 600;
   const atStart = i === 0 && t < 120 && !reduced;
-  const cx = rect && !atStart ? rect.x + Math.min(rect.w / 2, 60) : W * 0.55;
-  const cy = rect && !atStart ? rect.y + rect.h / 2 : H * 0.6;
+  const cx = real ? (step.at && !atStart ? step.at[0] : CW * 0.55) : rect && !atStart ? rect.x + Math.min(rect.w / 2, 60) : W * 0.55;
+  const cy = real ? (step.at && !atStart ? step.at[1] : CH * 0.6) : rect && !atStart ? rect.y + rect.h / 2 : H * 0.6;
+
+  // Screenshot reali: ingrandisce verso il punto indicato, senza uscire dai bordi.
+  const z = real && started && step.at && !atStart ? (step.zoom ?? 1.2) : 1;
+  const vw = CW / z;
+  const vh = CH / z;
+  // Il centro dell'inquadratura sta tra il punto indicato e il centro dello schermo, così resta il contesto.
+  const fx = step.at ? step.at[0] * 0.65 + (CW / 2) * 0.35 : CW / 2;
+  const fy = step.at ? step.at[1] * 0.65 + (CH / 2) * 0.35 : CH / 2;
+  const left = Math.max(0, Math.min(CW - vw, fx - vw / 2));
+  const top = Math.max(0, Math.min(CH - vh, fy - vh / 2));
+  const view = real ? `scale(${(scale ?? 1) * z}) translate(${-left}px, ${-top}px)` : `scale(${scale ?? 1})`;
+  const nextImg = real ? steps[i + 1]?.img : undefined;
 
   return (
     <div className={chapters ? "grid gap-6 lg:grid-cols-[1fr_300px]" : ""}>
@@ -138,7 +162,7 @@ export default function Player({ video, chapters = true }: { video: Video; chapt
           <div
             ref={box}
             className="relative w-full cursor-pointer overflow-hidden select-none"
-            style={{ aspectRatio: `${W} / ${H}` }}
+            style={{ aspectRatio: `${CW} / ${CH}` }}
             onClick={toggle}
             role="button"
             tabIndex={0}
@@ -154,23 +178,40 @@ export default function Player({ video, chapters = true }: { video: Video; chapt
               ref={canvas}
               aria-hidden
               className="absolute left-0 top-0 origin-top-left"
-              style={{ width: W, height: H, transform: `scale(${scale ?? 1})`, visibility: scale === null ? "hidden" : "visible" }}
+              style={{
+                width: CW,
+                height: CH,
+                transform: view,
+                transition: real && !reduced ? "transform 0.9s cubic-bezier(.45,0,.2,1)" : undefined,
+                visibility: scale === null ? "hidden" : "visible",
+              }}
             >
-              <div key={step.screen} className="academy-fade h-full w-full">
-                {Screen && <Screen s={started ? (step.s ?? 0) : (steps[0].s ?? 0)} />}
-              </div>
+              {real ? (
+                <>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img key={step.img} src={started ? step.img : steps[0].img} alt="" width={RW} height={RH} className="academy-fade block h-full w-full" draggable={false} />
+                  {nextImg && nextImg !== step.img && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={nextImg} alt="" className="hidden" />
+                  )}
+                </>
+              ) : (
+                <div key={step.screen} className="academy-fade h-full w-full">
+                  {Screen && <Screen s={started ? (step.s ?? 0) : (steps[0].s ?? 0)} />}
+                </div>
+              )}
 
               {/* Evidenziazione dell'elemento */}
               {started && rect && arrived && (
                 <div
                   key={`hl-${i}`}
-                  className="academy-hl pointer-events-none absolute rounded-lg ring-2 ring-[#dddc00] ring-offset-2 ring-offset-transparent"
+                  className={`academy-hl pointer-events-none absolute ring-[#dddc00] ring-offset-transparent ${real ? "rounded-full ring-4" : "rounded-lg ring-2 ring-offset-2"}`}
                   style={{ left: rect.x - 3, top: rect.y - 3, width: rect.w + 6, height: rect.h + 6 }}
                 />
               )}
 
               {/* Cursore */}
-              {started && step.target && (
+              {started && (step.target || step.at) && (
                 <div
                   className="pointer-events-none absolute left-0 top-0 z-20"
                   style={{
@@ -178,9 +219,9 @@ export default function Player({ video, chapters = true }: { video: Video; chapt
                     transition: reduced || !playing ? "none" : "transform 0.9s cubic-bezier(.45,0,.2,1)",
                   }}
                 >
-                  {clicking && <span key={`c-${i}`} className="academy-click absolute -left-4 -top-4 h-8 w-8 rounded-full bg-[#4e40d3]/30" />}
+                  {clicking && <span key={`c-${i}`} className={`academy-click absolute rounded-full bg-[#4e40d3]/30 ${real ? "-left-7 -top-7 h-14 w-14" : "-left-4 -top-4 h-8 w-8"}`} />}
                   <div className={clicking ? "scale-90 transition-transform" : "transition-transform"}>
-                    <Cursor />
+                    <Cursor big={real} />
                   </div>
                 </div>
               )}
