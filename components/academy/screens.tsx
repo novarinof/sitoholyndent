@@ -1,27 +1,10 @@
 "use client";
 
-import { ListinoScreen, PromemoriaScreen, SetupScreen, TeamScreen, type P } from "./screens-setup";
-import { AppuntamentoScreen, ConsensiScreen, PazienteScreen, VisitaScreen } from "./screens-daily";
-import { ParoScreen } from "./screens-clinica";
-import { PromoCarta, PromoSegreteria, PromoTempo } from "./promo";
-import { AnalisiScreen, CampagnaScreen, IncassoScreen, MagazzinoScreen, PreventivoScreen } from "./screens-office";
+import { PromoCarta, PromoSegreteria, PromoTempo, type P } from "./promo";
 
-/** Schermate dei video, per nome (campo "screen" dei passi in lib/academy.ts). */
+/** Schermate animate dei video promo (campo "screen" dei passi in lib/academy.ts).
+ *  I tutorial usano screenshot veri del gestionale (campo "img"). */
 export const ACADEMY_SCREENS: Record<string, (p: P) => React.ReactElement> = {
-  setup: SetupScreen,
-  team: TeamScreen,
-  listino: ListinoScreen,
-  promemoria: PromemoriaScreen,
-  appuntamento: AppuntamentoScreen,
-  paziente: PazienteScreen,
-  visita: VisitaScreen,
-  consensi: ConsensiScreen,
-  paro: ParoScreen,
-  preventivo: PreventivoScreen,
-  incasso: IncassoScreen,
-  campagna: CampagnaScreen,
-  magazzino: MagazzinoScreen,
-  analisi: AnalisiScreen,
   "promo-carta": PromoCarta,
   "promo-segreteria": PromoSegreteria,
   "promo-tempo": PromoTempo,
