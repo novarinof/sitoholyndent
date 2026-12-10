@@ -6,7 +6,18 @@
  */
 import { useEffect, useState } from "react";
 import Typed from "./Typed";
-import { Later, type P } from "./screens-setup";
+export type P = { s: number };
+
+/** Mostra il contenuto dopo un attimo: è il risultato di un clic fatto nello stesso passo. */
+export function Later({ children, delay = 1450, before = null }: { children: React.ReactNode; delay?: number; before?: React.ReactNode }) {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setOn(true);
+    const id = setTimeout(() => setOn(true), delay);
+    return () => clearTimeout(id);
+  }, [delay]);
+  return <>{on ? children : before}</>;
+}
 
 const d = (s: number) => ({ animationDelay: `${s}s` });
 
