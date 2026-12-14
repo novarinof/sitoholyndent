@@ -72,8 +72,8 @@ const faqs = [
   {
     q: "Quanto costa il passaggio?",
     a: SHOW_PRICING
-      ? `L'attivazione parte da ${minActivation} € una tantum, si paga anche in 3 rate e comprende migrazione, configurazione, due sessioni di formazione e assistenza il giorno dell'avvio. Per i primi ${FOUNDING.total} studi è a metà prezzo.`
-      : `L'attivazione si paga una volta sola, anche in 3 rate, e comprende migrazione, configurazione, due sessioni di formazione e assistenza il giorno dell'avvio. Per i primi ${FOUNDING.total} studi è a metà prezzo. La cifra esatta te la diamo durante la demo.`,
+      ? `L'attivazione parte da ${minActivation} € una tantum, si paga anche in 3 rate e comprende migrazione, configurazione, due sessioni di formazione e assistenza il giorno dell'avvio.`
+      : `L'attivazione si paga una volta sola, anche in 3 rate, e comprende migrazione, configurazione, due sessioni di formazione e assistenza il giorno dell'avvio. La cifra esatta te la diamo durante la demo.`,
   },
   {
     q: "Il mio staff dovrà imparare tutto da capo?",
