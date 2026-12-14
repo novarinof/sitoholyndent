@@ -52,7 +52,7 @@ export default function PrezziPage() {
             <div className="lg:col-span-2">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink/60">Founding member</p>
               <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
-                Per i primi {FOUNDING.total} studi: attivazione a metà prezzo e canone −30% per 24 mesi.
+                Per i primi {FOUNDING.total} studi: canone −30% per 4 mesi.
               </h2>
               <p className="mt-4 text-lg text-ink/75">
                 In cambio ti chiediamo di raccontare la tua esperienza in un caso studio e di fare da
