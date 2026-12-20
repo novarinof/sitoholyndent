@@ -58,7 +58,7 @@ const steps = [
   { tag: "90 giorni", t: "Ti seguiamo", d: "Ci sentiamo dopo 7, 30 e 90 giorni per sistemare ogni dettaglio." },
 ];
 
-const minActivation = plans[0].activation;
+const minActivation = plans.find((p) => p.activation)?.activation;
 
 const faqs = [
   {
@@ -72,7 +72,7 @@ const faqs = [
   {
     q: "Quanto costa il passaggio?",
     a: SHOW_PRICING
-      ? `L'attivazione parte da ${minActivation} € una tantum, si paga anche in 3 rate e comprende migrazione, configurazione, due sessioni di formazione e assistenza il giorno dell'avvio.`
+      ? `Con il piano Base l'attivazione è gratuita per i nuovi studi; negli altri piani parte da ${minActivation} € una tantum, si paga anche in 3 rate e comprende migrazione, configurazione, due sessioni di formazione e assistenza il giorno dell'avvio.`
       : `L'attivazione si paga una volta sola, anche in 3 rate, e comprende migrazione, configurazione, due sessioni di formazione e assistenza il giorno dell'avvio. La cifra esatta te la diamo durante la demo.`,
   },
   {
