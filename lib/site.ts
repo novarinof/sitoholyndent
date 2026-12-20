@@ -3,13 +3,12 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://sitoholynd
 export const SITE_NAME = "Holyndent";
 
 /**
- * Pagina Prezzi collegata dal sito? Per ora no (Fabio, 9 dicembre 2026).
+ * Pagina Prezzi collegata dal sito? Sì, pubblicata (Fabio, 20 dicembre 2026).
  * Con false: /prezzi si apre solo col link diretto (da condividere), in noindex; niente link
  * a /prezzi (menu, footer, sitemap) e le cifre non compaiono altrove (FAQ, dati strutturati).
- * Rimettere true per collegarla dal sito.
- * Ricordarsi di ripristinare anche la sezione prezzi in public/llms.txt (vedi git history).
+ * Se si rimette false, togliere anche le cifre dalla sezione prezzi di public/llms.txt.
  */
-export const SHOW_PRICING = false;
+export const SHOW_PRICING = true;
 export const SITE_CLAIM = "Il gestionale cloud per studi dentistici nato con l'AI";
 export const SITE_DESCRIPTION =
   `Holyndent è il gestionale cloud per studi dentistici nato con l'AI: agenda, cartella clinica con odontogramma, preventivi, incassi, recall e analisi in un'unica app, ${SHOW_PRICING ? "a prezzo pubblico e trasparente" : "con un prezzo chiaro e senza sorprese"}.`;
